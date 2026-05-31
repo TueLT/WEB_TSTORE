@@ -1,0 +1,31 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --check server.js",
+    "migrate:mongo": "node scripts/migrate-json-to-mongo.js",
+    "migrate:mongo:force": "node scripts/migrate-json-to-mongo.js --force",
+    "sync:catalog-images": "node scripts/sync-catalog-images.js",
+    "sync:catalog-images:mongo": "node scripts/sync-catalog-images.js --mongo",
+    "sync:product-images": "node scripts/sync-product-images-from-json.js --frontend",
+    "sync:product-images:mongo": "node scripts/sync-product-images-from-json.js --frontend --mongo",
+    "sync:shop-products": "node scripts/sync-shop-products.js",
+    "sync:shop-products:mongo": "node scripts/sync-shop-products.js --mongo",
+    "upsert:admin": "node scripts/upsert-admin.js",
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "mongoose": "^9.6.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

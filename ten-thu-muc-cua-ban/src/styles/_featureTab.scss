@@ -1,0 +1,1084 @@
+/* =========================================
+   📍 COMPONENT: TRANG TÍNH NĂNG (FeatureTab)
+   File: _feature-tab.scss
+========================================= */
+
+.feature-page-container {
+    background-color: #fff;
+    min-height: 100vh;
+}
+
+/* =========================================
+   1. HEADER ĐỘC QUYỀN (Không đụng chạm _product-detail.scss)
+========================================= */
+.feature-dedicated-header {
+    position: sticky;
+    top: 60px; /* Chỉnh số này cho khớp độ cao header mask (chứa logo Samsung) của bác */
+    z-index: 999;
+    background: #fff;
+    width: 100%;
+    
+    /* 📍 THÊM MỚI: Hiệu ứng trượt mượt mà */
+    transition: top 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+
+    /* 📍 THÊM MỚI: Class này sẽ được JS gọi khi cuộn chuột xuống để ép Header dính sát nóc */
+    &.stick-to-top {
+        top: 0 !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Container riêng biệt để chống xung đột */
+    .f-container {
+        max-width: 1400px; /* Độ rộng ngang bằng với layout gốc */
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+    }
+
+    .f-header-top {
+        border-bottom: 1px solid #f0f0f0;
+        padding: 15px 0;
+
+        .f-container {
+            justify-content: space-between;
+        }
+
+        .f-left-brand h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+
+            svg {
+                transition: transform 0.3s;
+            }
+
+            &:hover svg {
+                transform: translateY(3px);
+            }
+        }
+
+        .f-right-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+
+            .f-nav-link {
+                font-size: 12px;
+                font-weight: 700;
+                color: #000;
+                text-decoration: none;
+
+                &.active {
+                    color: #2189ff;
+                }
+
+                &:hover {
+                    color: #2189ff;
+                }
+            }
+
+            .f-btn-buy {
+                background: #2189ff;
+                color: #fff;
+                font-weight: 700;
+                font-size: 14px;
+                border: none;
+                border-radius: 30px;
+                padding: 8px 24px;
+                cursor: pointer;
+                transition: background 0.2s;
+
+                &:hover {
+                    background: #1259c3;
+                }
+            }
+        }
+    }
+
+    .f-header-bottom {
+        border-bottom: 1px solid #e0e0e0;
+
+        .f-container {
+            justify-content: flex-start;
+            gap: 40px; /* 📍 Khoảng cách Tính năng - So sánh cứng 40px */
+        }
+
+        .f-tab-btn {
+            background: none;
+            border: none;
+            padding: 15px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+            cursor: pointer;
+            position: relative;
+
+            /* TRẠNG THÁI ACTIVE: Bôi đen và gạch chân */
+            &.active {
+                color: #000;
+                font-weight: 700;
+            }
+
+            &.active::after {
+                content: '';
+                position: absolute;
+                bottom: -1px;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background: #000;
+            }
+
+            &:hover {
+                color: #000;
+            }
+        }
+    }
+}
+
+/* =========================================
+   10. KHỐI: THÔNG SỐ KỸ THUẬT
+========================================= */
+.technical-specs-view {
+    background: #fff;
+    color: #000;
+    min-height: calc(100vh - 60px);
+    padding: 48px 0 82px;
+
+    .tech-specs-container {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 30px;
+    }
+
+    .tech-specs-hero {
+        max-width: 980px;
+        margin: 0 auto 46px;
+        padding: 10px 0 18px;
+        text-align: center;
+    }
+
+    .tech-specs-group,
+    .tech-specs-footnotes {
+        max-width: 1320px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 20px;
+        padding-right: 20px;
+        box-sizing: border-box;
+    }
+
+    .tech-specs-title {
+        font-size: clamp(36px, 3.6vw, 58px);
+        line-height: 1.08;
+        letter-spacing: -0.8px;
+        margin: 0;
+        text-align: center;
+
+        span {
+            margin-top: 12px;
+            display: block;
+            font-size: clamp(28px, 2.8vw, 46px);
+            font-weight: 700;
+        }
+    }
+
+    .tech-specs-storage-tabs {
+        margin-top: 18px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        border-bottom: 2px solid #111;
+        padding-bottom: 12px;
+
+        .tab-divider {
+            color: #666;
+            font-size: 22px;
+            line-height: 1;
+            margin-top: -2px;
+        }
+    }
+
+    .tech-specs-storage-tab {
+        border: none;
+        background: none;
+        color: #777;
+        cursor: pointer;
+        font-size: clamp(18px, 1.45vw, 28px);
+        font-weight: 500;
+        letter-spacing: -0.2px;
+        padding: 0;
+
+        &.active {
+            color: #0f2d9a;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            font-weight: 700;
+        }
+    }
+
+    .tech-specs-group {
+        border-bottom: 1px solid #cbcbcb;
+        padding: 30px 0;
+        display: grid;
+        grid-template-columns: minmax(150px, 0.7fr) minmax(0, 1.15fr) minmax(0, 1.15fr);
+        align-items: flex-start;
+        column-gap: 32px;
+        row-gap: 12px;
+
+        &.top-group {
+            padding-top: 16px;
+            padding-bottom: 16px;
+
+            .design-link {
+                font-size: clamp(22px, 1.8vw, 34px);
+                font-weight: 700;
+                color: #1538ad;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+        }
+
+        &.color-group {
+            padding-top: 22px;
+            padding-bottom: 24px;
+        }
+
+        .group-title {
+            grid-column: 1;
+            margin: 0;
+            font-size: clamp(24px, 1.65vw, 34px);
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .group-details {
+            grid-column: 2 / span 2;
+            min-width: 0;
+        }
+
+        &.color-group .group-title {
+            margin-top: 8px;
+        }
+    }
+
+    .spec-color-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+
+        .spec-color-card {
+            text-align: center;
+            width: min(190px, calc(50% - 9px));
+
+            .spec-color-image-wrap {
+                background: transparent;
+                border-radius: 14px;
+                overflow: hidden;
+
+                img {
+                    width: 100%;
+                    height: 180px;
+                    object-fit: contain;
+                    transform: scale(1.04);
+                }
+            }
+
+            p {
+                margin: 8px 0 0;
+                font-size: 20px;
+                font-weight: 500;
+                letter-spacing: -0.1px;
+            }
+        }
+    }
+
+    .spec-color-note {
+        margin: 10px 0 0;
+        color: #5e5e5e;
+        font-size: 14px;
+        line-height: 1.45;
+    }
+
+    .spec-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 32px;
+        row-gap: 16px;
+    }
+
+    .spec-item {
+        min-width: 0;
+        padding: 8px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+
+        h3 {
+            margin: 0;
+            color: #111;
+            font-size: clamp(17px, 1.12vw, 21px);
+            line-height: 1.34;
+            font-weight: 700;
+            letter-spacing: -0.15px;
+        }
+
+        p {
+            margin: 0;
+            color: #222;
+            font-size: clamp(15px, 0.98vw, 18px);
+            line-height: 1.5;
+            word-break: break-word;
+        }
+    }
+
+    .tech-specs-footnotes {
+        margin-top: 26px;
+
+        p {
+            margin: 6px 0;
+            color: #656565;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+    }
+}
+
+@media (max-width: 1200px) {
+    .technical-specs-view {
+        .tech-specs-container {
+            padding: 0 24px;
+        }
+
+        .tech-specs-group,
+        .tech-specs-footnotes {
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+
+        .tech-specs-hero {
+            margin-bottom: 34px;
+            padding: 6px 0 10px;
+        }
+
+        .tech-specs-group {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .tech-specs-group .group-title,
+        .tech-specs-group .group-details {
+            grid-column: auto;
+        }
+
+        .spec-color-grid {
+            gap: 12px;
+
+            .spec-color-card {
+                width: calc(50% - 6px);
+            }
+
+            .spec-color-card p {
+                font-size: 17px;
+            }
+        }
+
+        .spec-grid {
+            column-gap: 20px;
+            row-gap: 12px;
+        }
+
+        .spec-item {
+            h3 {
+                font-size: 17px;
+            }
+
+            p {
+                font-size: 15px;
+            }
+        }
+
+        .spec-color-note,
+        .tech-specs-footnotes p {
+            font-size: 13px;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .technical-specs-view {
+        padding: 24px 0 50px;
+
+        .tech-specs-group,
+        .tech-specs-footnotes {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .tech-specs-hero {
+            margin-bottom: 24px;
+            padding: 2px 0 8px;
+        }
+
+        .tech-specs-storage-tabs {
+            border-bottom-width: 1px;
+
+            .tab-divider {
+                display: none;
+            }
+        }
+
+        .tech-specs-storage-tab {
+            width: 100%;
+            text-align: left;
+            font-size: 16px;
+        }
+
+        .spec-color-grid {
+            .spec-color-card {
+                width: 100%;
+            }
+        }
+
+        .spec-grid {
+            grid-template-columns: 1fr;
+            row-gap: 10px;
+        }
+
+        .spec-item {
+            gap: 4px;
+        }
+    }
+}
+
+/* =========================================
+   2. KHU VỰC CUỘN MA THUẬT (SCROLL SEQUENCE)
+========================================= */
+
+/* Cái khung dài ngoằng để lấy độ trễ khi lăn chuột */
+.scroll-sequence-wrapper {
+    height: 400vh; /* Cao gấp 4 lần màn hình. Nếu muốn cuộn lâu hơn thì tăng lên 500vh */
+    position: relative;
+    background: #f4f4f4;
+}
+
+/* Khung bị ghim chặt lại màn hình */
+.sticky-viewport {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+
+    /* Base cho 3 lớp chồng lên nhau */
+    .animation-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        /* Will-change giúp trình duyệt render chuyển động mờ/rõ mượt hơn */
+        will-change: opacity, transform;
+        transition: opacity 0.22s linear, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .transition-overlay-layer {
+        z-index: 15;
+        background: linear-gradient(180deg, rgba(28, 41, 84, 0.24) 0%, rgba(13, 21, 48, 0.62) 100%);
+        pointer-events: none;
+    }
+
+    /* 📍 LỚP 1: NỀN HERO GỐC */
+    .hero-layer {
+        background-color: #f4f4f4;
+        display: flex;
+        align-items: center;
+        z-index: 10;
+
+        .hero-background-layer {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+            img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+        }
+
+        .hero-content-layer {
+            position: relative; z-index: 2; width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: flex-end;
+            .content-box {
+                width: 45%; text-align: center; display: flex; flex-direction: column; align-items: center;
+                .main-title { font-size: 55px; font-weight: 800; color: #000; margin: 0 0 5px 0; letter-spacing: -2px; }
+                .sub-title { font-size: 45px; font-weight: 500; color: #000; margin: 0 0 30px 0; display: flex; align-items: center; justify-content: center; gap: 10px; .icon-ai { width: 35px; height: 35px; } }
+                .btn-buy-outline { background: transparent; color: #000; font-size: 16px; font-weight: 700; border: 2px solid #000; border-radius: 30px; padding: 12px 35px; margin-bottom: 30px; cursor: pointer; transition: 0.3s; &:hover { background: #000; color: #fff; } }
+                .review-stars { display: flex; align-items: center; gap: 10px; .stars { color: #f39c12; font-size: 16px; letter-spacing: 2px; } .text { font-size: 13px; color: #2189ff; font-weight: 600; } }
+            }
+        }
+    }
+
+    /* 📍 LỚP 2: CHỮ "TRẢI NGHIỆM ULTRA" */
+    .black-text-layer {
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 20;
+        pointer-events: none;
+
+        h2 {
+            color: #fff;
+            font-size: 65px; /* Kích thước chữ to y như ảnh của bác */
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            text-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+        }
+    }
+
+    /* 📍 LỚP 3: VIDEO NỀN */
+    .video-layer {
+        z-index: 30;
+        background-color: #000;
+        
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ép video phủ kín màn hình không bị méo */
+        }
+
+        .btn-ultra-video-control {
+            position: absolute;
+            bottom: 40px;
+            left: 40px; /* Đặt ở góc trái để không bị đè lên cái nút chat chuyên gia ở góc phải */
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 50;
+            padding: 0;
+            backdrop-filter: blur(4px);
+
+            svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.3);
+                border-color: #fff;
+                transform: scale(1.05);
+            }
+        }
+    }
+
+    /* =========================================
+       3. WIDGET CHAT CHUYÊN GIA (Góc dưới phải)
+    ========================================= */
+    .expert-chat-widget {
+        position: absolute;
+        bottom: 30px;
+        right: 30px;
+        z-index: 10;
+        display: flex;
+        align-items: flex-end;
+        gap: 15px;
+
+        .chat-tooltip {
+            background: #fff;
+            border-radius: 12px 12px 0 12px;
+            padding: 15px 20px;
+            width: 220px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transition: all 0.3s ease;
+            transform-origin: bottom right;
+
+            &.show {
+                opacity: 1;
+                transform: scale(1);
+                pointer-events: auto;
+            }
+
+            &.hide {
+                opacity: 0;
+                transform: scale(0);
+                pointer-events: none;
+            }
+
+            p {
+                font-size: 12px;
+                color: #333;
+                margin: 0;
+                line-height: 1.5;
+                font-weight: 500;
+            }
+
+            .btn-close {
+                position: absolute;
+                top: 8px;
+                right: 8px;
+                background: none;
+                border: none;
+                font-size: 12px;
+                color: #999;
+                cursor: pointer;
+            }
+        }
+
+        .chat-avatar {
+            position: relative;
+            width: 55px;
+            height: 55px;
+            cursor: pointer;
+            transition: transform 0.2s;
+
+            &:hover {
+                transform: scale(1.05);
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                border: 2px solid #2ae876;
+                padding: 2px;
+                background: #fff;
+                object-fit: cover;
+            }
+
+            .dot-online {
+                position: absolute;
+                bottom: 0;
+                right: 2px;
+                width: 14px;
+                height: 14px;
+                background: #2ae876;
+                border: 2px solid #fff;
+                border-radius: 50%;
+            }
+        }
+    }
+}
+
+/* =========================================
+   4. KHỐI: ĐỊNH CHUẨN Z FOLD MỚI (NHIỀU HỘP ĐEN XẾP DỌC)
+========================================= */
+.new-standard-section {
+    background-color: #fff;
+    padding: 60px 0; 
+
+    .f-container {
+        max-width: 1400px; 
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .section-main-title {
+        width: 100%; 
+        text-align: left; 
+        font-size: 32px;
+        font-weight: 800;
+        color: #000;
+        margin-bottom: 30px;
+        letter-spacing: -1px;
+    }
+
+    /* 📍 Bọc các hộp đen lại và căn giữa toàn bộ */
+    .boxes-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Đẩy các hộp vào chính giữa màn hình */
+        gap: 60px; 
+        width: 100%;
+    }
+
+    /* 📍 Cấu trúc hộp đen: Bé hơn và tỷ lệ màn hình ngang */
+    .video-showcase-box {
+        position: relative;
+        background-color: #000;
+        border-radius: 24px;
+        overflow: hidden;
+
+        /* 1. LÀM HỘP BÉ HƠN: Khống chế độ rộng tối đa và dùng tỷ lệ 16:9 */
+        width: 100%; 
+        max-width: 900px; /* Bác muốn to/nhỏ hơn cứ chỉnh số này (ví dụ 800px, 1000px) */
+        aspect-ratio: 16 / 9; /* Tự động tính chiều cao theo chuẩn video, khỏi cần set height */
+        
+        display: flex;
+        align-items: center; 
+        justify-content: center;
+
+        /* Chữ góc trái trên (Nổi lên trên video) */
+        .top-left-title {
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            color: #fff;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            z-index: 10;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6); /* Đổ bóng để dễ đọc trên nền ảnh sáng */
+            sup { font-size: 14px; vertical-align: super; }
+        }
+
+        /* 📍 Vùng chứa Media: Căng tràn 100% hộp đen */
+        .center-content-wrapper {
+            position: absolute;
+            top: 0; 
+            left: 0;
+            width: 100%; 
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end; /* Đẩy chữ 8.9mm xuống dưới đáy hộp */
+            z-index: 2;
+
+            /* 2. ÉP MEDIA CHIẾM HẾT DIỆN TÍCH HỘP */
+            .side-profile-video {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%; 
+                height: 100%; /* Căng full 100% */
+                max-width: none; /* Phá bỏ giới hạn 550px cũ */
+                
+                /* Tuyệt chiêu cover: Cắt cúp mượt mà lấp kín hộp mà không bị méo hình */
+                object-fit: cover; 
+                z-index: 1; 
+            }
+
+            /* Chữ 8.9mm nổi lên trên video ở đáy hộp */
+            .thickness-text {
+                position: relative;
+                z-index: 5; /* Nằm trên video */
+                color: #fff;
+                font-size: 65px;
+                font-weight: 300; 
+                margin-bottom: 40px; /* Căn cách đáy hộp một chút */
+                line-height: 1;
+                text-shadow: 0 2px 15px rgba(0,0,0,0.5); /* Đổ bóng nhẹ cho chữ */
+            }
+        }
+    }
+}
+
+/* =========================================
+   6. KHỐI: MỎNG NHẸ CHUẨN ULTRA
+========================================= */
+.ultra-thin-section {
+    /* 📍 ĐÂY RỒI: Màu nền gradient xanh nhạt chuyển dần sang trắng ở đáy */
+    background: linear-gradient(to bottom, #ABB5D1 0%, #ffffff 100%);
+    
+    padding-top: 100px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    
+    /* Vì gradient hòa vào nền trắng ở dưới, nên ta để min-height cho nó kéo dài mượt mà */
+    min-height: 100vh; 
+
+    .ultra-content-container {
+        width: 100%;
+        max-width: 1000px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+    }
+
+    .ultra-title {
+        font-size: 55px;
+        font-weight: 800;
+        color: #fff;
+        text-align: center;
+        line-height: 1.1;
+        letter-spacing: -1.5px;
+        position: absolute;
+        top: 0;
+        z-index: 1;
+        text-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .ultra-image-wrapper {
+        margin-top: 120px; 
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        z-index: 2;
+
+        img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            object-fit: contain;
+
+            transform: translate(-100px);
+        }
+    }
+
+    .ultra-description {
+        width: 100%;
+        max-width: 850px; /* Ép chiều rộng để chữ tự rớt dòng giống hệt trong ảnh mẫu */
+        margin-top: 50px; /* Khoảng cách từ ảnh xuống chữ */
+        padding-bottom: 80px; /* Khoảng cách từ chữ xuống đáy trang */
+        text-align: center;
+        z-index: 3;
+
+        p {
+            font-size: 18px; 
+            line-height: 1.6; /* Chữ thưa ra cho dễ đọc, nhìn sang trọng hơn */
+            color: #555; /* Màu xám đen giống trong hình */
+            margin: 0;
+
+            strong {
+                color: #000; /* Bôi đen đậm hơn cho các từ khóa */
+                font-weight: 700;
+            }
+
+            sup {
+                font-size: 12px;
+                color: #888;
+                margin-left: 2px;
+            }
+        }
+    }
+}
+
+/* =========================================
+   7. KHỐI: ĐỘ BỀN (CAROUSEL)
+========================================= */
+.durability-section {
+    background-color: #fff;
+    padding: 100px 0;
+    overflow: hidden;
+
+    .d-container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .d-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 40px;
+
+        .d-title {
+            font-size: 40px;
+            font-weight: 800;
+            color: #000;
+            margin: 0;
+            letter-spacing: -1px;
+        }
+
+        /* Nút bấm Trái / Phải */
+        .d-controls {
+            display: flex;
+            gap: 10px;
+
+            .d-btn {
+                width: 45px;
+                height: 45px;
+                border-radius: 50%;
+                border: 1px solid #ddd;
+                background-color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                color: #000;
+
+                &:hover {
+                    background-color: #f0f0f0;
+                    border-color: #ccc;
+                }
+            }
+        }
+    }
+
+    /* Vùng chứa các thẻ (Thanh trượt ngang) */
+    .d-carousel {
+        display: flex;
+        gap: 24px; /* Khoảng cách giữa các thẻ */
+        overflow-x: auto;
+        padding-bottom: 20px; /* Chừa không gian lỡ có bóng đổ */
+        scroll-snap-type: x mandatory; /* Hút nam châm khi vuốt */
+        
+        /* Giấu thanh cuộn xấu xí mặc định của trình duyệt */
+        scrollbar-width: none; 
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        .d-card {
+            flex: 0 0 auto; /* Không cho thẻ bị bóp méo, giữ nguyên kích thước */
+            width: 380px; /* Độ to của mỗi thẻ */
+            min-height: 550px;
+            background-color: #f4f4f4; /* Màu xám sáng chuẩn Apple/Samsung */
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            scroll-snap-align: start; /* Điểm dừng khi vuốt */
+
+            .d-card-content {
+                padding: 40px 30px 20px 30px;
+
+                h3 {
+                    font-size: 20px;
+                    font-weight: 700;
+                    color: #000;
+                    margin: 0 0 15px 0;
+                    line-height: 1.3;
+                }
+
+                p {
+                    font-size: 15px;
+                    color: #666;
+                    line-height: 1.6;
+                    margin: 0;
+
+                    sup {
+                        font-size: 10px;
+                        color: #999;
+                    }
+                }
+            }
+
+            .d-card-image {
+                margin-top: auto; /* 📍 CHÌA KHÓA: Đẩy hình ảnh rớt xuống sát đáy thẻ */
+                width: 100%;
+                display: flex;
+                justify-content: center;
+
+                img {
+                    width: 100%;
+                    height: auto;
+                    object-fit: cover;
+                    display: block;
+                }
+            }
+        }
+    }
+}
+
+/* =========================================
+   📍 KHỐI 8: CAMERA ULTRA 200MP
+========================================= */
+.camera-ultra-section {
+    background-color: #000;
+    padding: 80px 0 0 0; /* Cách trên 80px, dưới chạm đáy để video sát mí */
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    .camera-ultra-content {
+        max-width: 100%; /* Mở rộng tối đa */
+        margin: 0 auto;
+        position: relative;
+    }
+
+    .camera-title {
+        color: #fff;
+        font-size: 55px; /* Cỡ chữ to oạch giống khối Ultra */
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -1.5px;
+        margin-top: 0;
+        margin-bottom: 100px; /* Tăng khoảng cách theo yêu cầu của bác */
+        position: relative;
+        z-index: 2;
+    }
+
+    .camera-video-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 1800px; /* Video to khổng lồ, dàn trải đẹp */
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end; /* Cho video nằm lún xuống */
+        z-index: 1;
+
+        .camera-video {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block; /* Xoá cái khoảng hở trắng vô duyên trứ danh của Chrome */
+        }
+
+        .btn-video-control {
+            position: absolute;
+            bottom: 30px;
+            right: 40px; /* Đặt góc phải theo gu Samsung */
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.15); /* Nền trắng cực mờ */
+            border: 1.5px solid rgba(255, 255, 255, 0.4); /* Viền mảnh */
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 10;
+            padding: 0;
+            backdrop-filter: blur(4px); /* Hiệu ứng làm mờ kính đằng sau */
+
+            svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.3);
+                border-color: #fff;
+                transform: scale(1.05); /* Phóng to nhẹ lên lúc hover */
+            }
+        }
+    }
+
+    .camera-description {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 60px 20px 80px; /* Căn cách video 60px, cách lề dưới 80px */
+        
+        p {
+            color: #999; /* Chữ xam xám đặc trưng Samsung */
+            font-size: 16px;
+            line-height: 1.7;
+            font-weight: 500;
+            margin: 0;
+            text-align: center;
+            
+            .highlight {
+                color: #fff; /* Chữ nổi bật màu trắng */
+                font-weight: 700;
+            }
+
+            sup {
+                font-size: 11px;
+                line-height: 0;
+                vertical-align: super;
+            }
+        }
+    }
+}

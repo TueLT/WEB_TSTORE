@@ -1,0 +1,279 @@
+{
+  "z-fold7": {
+    "featureContent": {
+      "experienceTitle": "Trai nghiem Ultra. Gap mo",
+      "newStandardTitle": "Dinh chuan Z Fold moi",
+      "ultraThinTitle": "Mong nhe chuan Ultra",
+      "ultraDescription": "Du gap hay mo, Galaxy Z Fold7 van vuot xa ky vong cua mot chiec smartphone cao cap. Man hinh ngoai ti le 21:9 thon gon, de cam nam va thao tac. Man hinh chinh 8 inch mang den khong gian lam viec va giai tri rong lon.",
+      "durabilityTitle": "Be ngoai mong nhe. Noi tai manh me.",
+      "cameraTitle": "Camera Ultra 200 MP, hien da co tren Fold",
+      "cameraDescription": "Camera 200 MP ket hop ProVisual Engine giup anh chan dung tu nhien, phong canh sac net va chi tiet cao. Moi khoanh khac deu duoc tai hien ro rang tren man hinh chinh lon cua Fold.",
+      "nightTitle": "Bat net tung chi tiet an trong bong toi",
+      "nightDescription": "Cam bien do phan giai cao va bo xu ly hinh anh toi uu giup giam nhieu, tang do net trong dieu kien thieu sang. Ban co the quay chup an tuong ngay ca ban dem.",
+      "proEditTitle": "Chuan Pro tu quay chup den chinh sua",
+      "proEditDescription": "Man hinh chinh rong giup chinh sua video va hinh anh de dang hon, thao tac truc quan va nhanh chong ma khong bo lo chi tiet.",
+      "selfieTitle": "Goc rong hon cho anh selfie nhom hoanh trang",
+      "selfieDescription": "Camera man hinh chinh 10 MP duoc nang cap cho goc nhin rong hon, chup duoc nhieu nguoi hon trong mot khung hinh va giu duoc do chi tiet cao.",
+      "selfieCaption": "Duoc chup boi Galaxy Z Fold7 #withGalaxy"
+    },
+    "featureMedia": {
+      "heroBackground": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f956bzkbxxv/gallery/vn-galaxy-z-fold7-sm-f956bzkbxxv-thumb",
+      "ultraVideo": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-fold7-features-unveiling.webm",
+      "newStandardCards": [
+        {
+          "type": "video",
+          "src": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-fold7-features-highlights-design.webm"
+        },
+        {
+          "type": "image",
+          "src": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f956bzkbxxv/gallery/vn-galaxy-z-fold7-sm-f956bzkbxxv-thumb"
+        },
+        {
+          "type": "video",
+          "src": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-fold7-features-unveiling.webm"
+        },
+        {
+          "type": "image",
+          "src": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f946bzbbxxv/gallery/vn-galaxy-z-fold5-f946-sm-f946bzbbxxv-537409244"
+        },
+        {
+          "type": "video",
+          "src": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-fold7-features-highlights-design.webm"
+        }
+      ],
+      "ultraHandImage": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f946bzbbxxv/gallery/vn-galaxy-z-fold5-f946-sm-f946bzbbxxv-537409244",
+      "durabilityCards": [
+        {
+          "title": "Tang cuong do ben voi Armor Aluminium",
+          "description": "Khung may the he moi co do cung cao hon, toi uu cho cac tinh huong va cham hang ngay.",
+          "image": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f956bzkbxxv/gallery/vn-galaxy-z-fold7-sm-f956bzkbxxv-thumb"
+        },
+        {
+          "title": "Thiet ke chac chan voi Armor FlexHinge",
+          "description": "Ban le cai tien mong hon nhung van dam bao do ben va do on dinh khi gap mo lien tuc.",
+          "image": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f946bzbbxxv/gallery/vn-galaxy-z-fold5-f946-sm-f946bzbbxxv-thumb-537409247"
+        },
+        {
+          "title": "Ben bi tu truoc ra sau",
+          "description": "Vat lieu kinh cao cap giup bao ve thiet bi toan dien hon trong cac tinh huong su dung thuc te.",
+          "image": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f946bzkbxxv/gallery/vn-galaxy-z-fold5-f946-sm-f946bzkbxxv-thumb-537409268"
+        }
+      ],
+      "cameraVideo": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-fold7-features-unveiling.webm",
+      "nightVideo": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-fold7-features-highlights-design.webm",
+      "proEditImage": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f946bzbbxxv/gallery/vn-galaxy-z-fold5-f946-sm-f946bzbbxxv-537409244",
+      "selfieImage": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f946bzkbxxv/gallery/vn-galaxy-z-fold5-f946-sm-f946bzkbxxv-thumb-537409268"
+    },
+    "technicalSpecs": {
+      "colorPresets": [
+        { "id": "navy", "name": "Xanh Navy", "filter": "none" },
+        { "id": "metal", "name": "Xam Metal", "filter": "grayscale(0.9) brightness(1.2)" },
+        { "id": "jet", "name": "Den Jet", "filter": "grayscale(1) brightness(0.55)" },
+        { "id": "mint", "name": "Xanh Mint", "filter": "hue-rotate(70deg) saturate(0.65) brightness(1.22)" }
+      ],
+      "groups": [
+        {
+          "title": "Bo vi xu ly",
+          "items": [
+            { "label": "Toc do CPU", "value": "4.47GHz, 3.5GHz" },
+            { "label": "Loai CPU", "value": "8 nhan" }
+          ]
+        },
+        {
+          "title": "Hien thi",
+          "items": [
+            { "label": "Man hinh chinh", "value": "8.0 inch Dynamic AMOLED 2X, 120Hz" },
+            { "label": "Do phan giai man hinh chinh", "value": "2184 x 1968 (QXGA+)" },
+            { "label": "Man hinh phu", "value": "6.5 inch Dynamic AMOLED 2X, 120Hz" },
+            { "label": "Do phan giai man hinh phu", "value": "2520 x 1080 (FHD+)" }
+          ]
+        },
+        {
+          "title": "Camera",
+          "items": [
+            { "label": "Camera sau", "value": "200MP + 12MP + 10MP" },
+            { "label": "Camera truoc", "value": "10MP" },
+            { "label": "Quay video", "value": "UHD 8K 30fps" },
+            { "label": "Zoom", "value": "Zoom quang hoc 3x, zoom ky thuat so toi da 30x" }
+          ]
+        },
+        {
+          "title": "Luu tru va bo nho",
+          "items": [
+            { "label": "RAM", "value": "12GB / 16GB" },
+            { "label": "Bo nho trong", "value": "256GB / 512GB / 1TB" }
+          ]
+        },
+        {
+          "title": "Ket noi",
+          "items": [
+            { "label": "Mang", "value": "5G Sub6, 4G LTE, 3G, 2G" },
+            { "label": "Wi-Fi", "value": "Wi-Fi 7" },
+            { "label": "Bluetooth", "value": "v5.4" },
+            { "label": "NFC", "value": "Co" },
+            { "label": "UWB", "value": "Co" }
+          ]
+        },
+        {
+          "title": "Pin",
+          "items": [
+            { "label": "Dung luong", "value": "4400mAh" },
+            { "label": "Phat video", "value": "Len toi 24 gio" },
+            { "label": "Sac nhanh", "value": "Co" }
+          ]
+        },
+        {
+          "title": "Thiet ke",
+          "items": [
+            { "label": "Kich thuoc mo", "value": "158.4 x 143.2 x 4.2 mm" },
+            { "label": "Kich thuoc gap", "value": "158.4 x 72.8 x 8.9 mm" },
+            { "label": "Trong luong", "value": "215 g" }
+          ]
+        }
+      ],
+      "footnotes": [
+        "* Thong so co the thay doi theo thi truong va phien ban phan cung.",
+        "* Bo nho kha dung thuc te thap hon do he dieu hanh va ung dung he thong.",
+        "* Hieu nang pin thay doi theo cach su dung va dieu kien mang.",
+        "* Mau sac co the khac nhau theo quoc gia hoac nha ban le."
+      ]
+    }
+  },
+  "z-flip6": {
+    "featureContent": {
+      "experienceTitle": "Trai nghiem Flip. Nho gon, linh hoat",
+      "newStandardTitle": "Dinh chuan Galaxy Z Flip moi",
+      "ultraThinTitle": "Mong nhe de bo tui",
+      "ultraDescription": "Galaxy Z Flip6 toi uu cho su co dong: nho gon khi gap, hien dai khi mo. Kich thuoc gon gang giup de dang mang theo, trong khi man hinh linh hoat phuc vu cong viec va giai tri moi luc moi noi.",
+      "durabilityTitle": "Nho gon ben bi, san sang moi hanh trinh.",
+      "cameraTitle": "FlexCam 50 MP, chup dep tu moi goc",
+      "cameraDescription": "He thong camera 50 MP ket hop FlexCam giup chup anh va quay video linh hoat o nhieu goc dat may. Anh dem sang hon, chi tiet tot hon va mau da duoc toi uu tu dong.",
+      "nightTitle": "Anh dem ro net hon voi Nightography",
+      "nightDescription": "Nhanh, gon va manh me: Flip6 ghi lai khoanh khac trong dieu kien thieu sang voi do net va do tuong phan cao hon, ho tro chia se nhanh tren man hinh ngoai.",
+      "proEditTitle": "Quay chup va chinh sua nhanh tren man hinh lon",
+      "proEditDescription": "Giao dien chinh sua truc quan giup cat ghep, canh mau va hoan thien noi dung nhanh gon ngay tren thiet bi.",
+      "selfieTitle": "Selfie nhom de dang hon voi goc chup linh hoat",
+      "selfieDescription": "FlexCam cho phep dat may o nhieu goc de chup selfie nhom de dang hon, lay du khung hinh va giu do net trong dieu kien anh sang khac nhau.",
+      "selfieCaption": "Duoc chup boi Galaxy Z Flip6 #withGalaxy"
+    },
+    "featureMedia": {
+      "heroBackground": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f731blzaxxv/gallery/vn-galaxy-z-flip5-f731-sm-f731blzaxxv-537433604",
+      "ultraVideo": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-flip6-features-highlight.webm",
+      "newStandardCards": [
+        {
+          "type": "video",
+          "src": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-flip6-features-highlight.webm"
+        },
+        {
+          "type": "image",
+          "src": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f731blzaxxv/gallery/vn-galaxy-z-flip5-f731-sm-f731blzaxxv-537433604"
+        },
+        {
+          "type": "video",
+          "src": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-flip6-features-highlight.webm"
+        },
+        {
+          "type": "image",
+          "src": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f731byeaxxv/gallery/vn-galaxy-z-flip5-f731-sm-f731byeaxxv-thumb-537433614"
+        },
+        {
+          "type": "video",
+          "src": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-flip6-features-highlight.webm"
+        }
+      ],
+      "ultraHandImage": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f731byeaxxv/gallery/vn-galaxy-z-flip5-f731-sm-f731byeaxxv-thumb-537433614",
+      "durabilityCards": [
+        {
+          "title": "Khung ben bi voi Armor Aluminum",
+          "description": "Khung kim loai cao cap mang lai do chac chan trong than hinh nho gon.",
+          "image": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f731blzaxxv/gallery/vn-galaxy-z-flip5-f731-sm-f731blzaxxv-537433604"
+        },
+        {
+          "title": "Ban le toi uu cho thao tac gap mo",
+          "description": "Ban le the he moi giup thao tac gap mo muot ma va ben bi hon.",
+          "image": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f731byeaxxv/gallery/vn-galaxy-z-flip5-f731-sm-f731byeaxxv-thumb-537433614"
+        },
+        {
+          "title": "Kinh bao ve chong va dap",
+          "description": "Mat truoc va mat sau duoc gia co de tang kha nang chong tray xuoc.",
+          "image": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f731byeaxxv/gallery/vn-galaxy-z-flip5-f731-sm-f731byeaxxv-thumb-537433614"
+        }
+      ],
+      "cameraVideo": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-flip6-features-highlight.webm",
+      "nightVideo": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-flip6-features-highlight.webm",
+      "proEditImage": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f731blzaxxv/gallery/vn-galaxy-z-flip5-f731-sm-f731blzaxxv-537433604",
+      "selfieImage": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f731byeaxxv/gallery/vn-galaxy-z-flip5-f731-sm-f731byeaxxv-thumb-537433614"
+    },
+    "technicalSpecs": {
+      "colorPresets": [
+        { "id": "mint", "name": "Xanh Mint", "filter": "none" },
+        { "id": "yellow", "name": "Vang Lemon", "filter": "saturate(1.15)" },
+        { "id": "graphite", "name": "Graphite", "filter": "grayscale(1) brightness(0.55)" },
+        { "id": "cream", "name": "Cream", "filter": "brightness(1.18)" }
+      ],
+      "groups": [
+        {
+          "title": "Bo vi xu ly",
+          "items": [
+            { "label": "Toc do CPU", "value": "3.39GHz, 3.1GHz" },
+            { "label": "Loai CPU", "value": "8 nhan" }
+          ]
+        },
+        {
+          "title": "Hien thi",
+          "items": [
+            { "label": "Man hinh chinh", "value": "6.7 inch Dynamic AMOLED 2X, 120Hz" },
+            { "label": "Do phan giai man hinh chinh", "value": "2640 x 1080 (FHD+)" },
+            { "label": "Man hinh ngoai", "value": "3.4 inch Super AMOLED" },
+            { "label": "Do phan giai man hinh ngoai", "value": "748 x 720" }
+          ]
+        },
+        {
+          "title": "Camera",
+          "items": [
+            { "label": "Camera sau", "value": "50MP + 12MP" },
+            { "label": "Camera truoc", "value": "10MP" },
+            { "label": "Quay video", "value": "UHD 4K 60fps" }
+          ]
+        },
+        {
+          "title": "Luu tru va bo nho",
+          "items": [
+            { "label": "RAM", "value": "12GB" },
+            { "label": "Bo nho trong", "value": "256GB / 512GB" }
+          ]
+        },
+        {
+          "title": "Ket noi",
+          "items": [
+            { "label": "Mang", "value": "5G, 4G LTE, 3G, 2G" },
+            { "label": "Wi-Fi", "value": "Wi-Fi 6E" },
+            { "label": "Bluetooth", "value": "v5.3" },
+            { "label": "NFC", "value": "Co" }
+          ]
+        },
+        {
+          "title": "Pin",
+          "items": [
+            { "label": "Dung luong", "value": "4000mAh" },
+            { "label": "Phat video", "value": "Len toi 22 gio" },
+            { "label": "Sac nhanh", "value": "Co" }
+          ]
+        },
+        {
+          "title": "Thiet ke",
+          "items": [
+            { "label": "Kich thuoc mo", "value": "165.1 x 71.9 x 6.9 mm" },
+            { "label": "Kich thuoc gap", "value": "85.1 x 71.9 x 14.9 mm" },
+            { "label": "Trong luong", "value": "187 g" }
+          ]
+        }
+      ],
+      "footnotes": [
+        "* Thong so ky thuat co the thay doi theo thi truong va nha mang.",
+        "* Dung luong pin va bo nho kha dung thuc te co the khac voi gia tri cong bo.",
+        "* Mau sac va phu kien co the khac nhau theo quoc gia."
+      ]
+    }
+  }
+}

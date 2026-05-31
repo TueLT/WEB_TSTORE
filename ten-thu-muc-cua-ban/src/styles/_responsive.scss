@@ -1,0 +1,923 @@
+/* Final responsive layer for laptop, tablet, and mobile polish. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+#root,
+.app-container,
+.main-content {
+  width: 100%;
+  min-width: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  min-width: 0;
+}
+
+.samsung-transparent-header {
+  .main-header .header-actions .search-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: clamp(202px, 17vw, 270px);
+    min-width: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    isolation: isolate;
+
+    input,
+    input:focus {
+      display: block;
+      width: 100% !important;
+      min-width: 0;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      outline: none;
+      color: inherit;
+    }
+
+    input[type='search']::-webkit-search-decoration,
+    input[type='search']::-webkit-search-cancel-button,
+    input[type='search']::-webkit-search-results-button,
+    input[type='search']::-webkit-search-results-decoration {
+      display: none;
+    }
+  }
+
+  &.is-home:not(.scrolled) {
+    .main-header .header-actions .search-bar {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .main-header .header-actions .search-bar input {
+      color: #fff;
+
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.86);
+      }
+    }
+  }
+}
+
+.container,
+.container-narrow {
+  width: min(100% - 40px, 1400px);
+}
+
+@media (max-width: 1280px) {
+  .samsung-transparent-header {
+    .main-header {
+      .main-logo {
+        font-size: 23px;
+      }
+
+      .main-nav {
+        gap: 6px;
+
+        > a,
+        .nav-item.has-mega-menu > .nav-link {
+          padding: 8px 10px;
+          font-size: 13px;
+          white-space: nowrap;
+        }
+      }
+
+      .header-actions {
+        gap: 10px;
+
+        .search-bar {
+          min-width: 168px;
+
+          input {
+            width: 154px;
+
+            &:focus {
+              width: 196px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .samsung-homepage-transparent {
+    .hero-2,
+    .samsung-grid-section .container-narrow,
+    .ss-tv-section .ss-tv-wrapper,
+    .ss-favorite-section .favorite-wrapper,
+    .ss-recommend-section .container-narrow {
+      width: min(calc(100% - 40px), 1400px);
+    }
+
+    .ss-recommend-section .recommend-carousel .rec-card {
+      flex-basis: 292px;
+      margin-right: 36px;
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  .samsung-transparent-header {
+    .utility-bar {
+      display: none;
+    }
+
+    .main-header .main-header-inner {
+      height: auto;
+      min-height: 64px;
+      padding-block: 8px;
+      gap: 10px;
+    }
+
+    .main-header .main-nav {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .nav-item.has-mega-menu {
+      padding-block: 8px;
+
+      .mega-menu {
+        max-height: min(70vh, 560px);
+        overflow-y: auto;
+
+        .mega-menu-inner {
+          width: min(100% - 32px, 1180px);
+          padding: 28px 0;
+          gap: 28px;
+        }
+
+        .mega-products {
+          grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+          gap: 14px;
+        }
+      }
+    }
+  }
+
+  .samsung-homepage-transparent {
+    .hero-fullscreen {
+      min-height: 82svh;
+    }
+
+    .samsung-grid-section .grid-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ss-tv-section .video-as-bg-container {
+      aspect-ratio: 16 / 9;
+
+      .bg-video-full {
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .text-overlay {
+        max-width: min(48%, 480px);
+
+        .tv-title {
+          font-size: clamp(34px, 4vw, 46px);
+        }
+
+        .tv-subtitle {
+          font-size: clamp(15px, 1.7vw, 18px);
+          margin-bottom: 26px;
+        }
+      }
+    }
+
+    .ss-favorite-section .favorite-wrapper {
+      min-height: 560px;
+
+      .favorite-content {
+        width: min(58%, 520px);
+      }
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .auth-toast {
+    left: 16px;
+    right: 16px;
+    top: 76px;
+    text-align: center;
+  }
+
+  .samsung-transparent-header {
+    &.hidden {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+
+    .main-header .main-header-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      padding: 10px 0 9px;
+    }
+
+    .logo-group {
+      min-width: 0;
+    }
+
+    .main-logo {
+      white-space: nowrap;
+    }
+
+    .main-header .main-nav {
+      grid-column: 1 / -1;
+      order: 3;
+      width: 100%;
+      gap: 8px;
+      padding: 2px 0 3px;
+
+      > a,
+      .nav-item.has-mega-menu > .nav-link {
+        flex: 0 0 auto;
+        padding: 8px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.62);
+      }
+    }
+
+    .nav-item.has-mega-menu {
+      flex: 0 0 auto;
+
+      .mega-menu {
+        display: none;
+      }
+    }
+
+    .main-header .header-actions {
+      justify-content: flex-end;
+
+      .search-bar {
+        min-width: 156px;
+
+        input {
+          width: 148px;
+
+          &:focus {
+            width: 168px;
+          }
+        }
+      }
+    }
+
+    .search-autocomplete-dropdown {
+      left: auto !important;
+      right: 0 !important;
+      width: min(360px, calc(100vw - 32px)) !important;
+    }
+  }
+
+  .samsung-homepage-transparent {
+    .hero-fullscreen {
+      min-height: 74svh;
+      background-position: center;
+    }
+
+    .hero-1 .hero-content-box.left-align,
+    .hero-2 .hero-content-box.right-align {
+      left: 6%;
+      right: 6%;
+      top: auto;
+      bottom: 8%;
+      transform: none;
+      max-width: none;
+    }
+
+    .hero-2 {
+      width: min(calc(100% - 28px), 1400px);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .samsung-grid-section,
+    .ss-tv-section,
+    .ss-favorite-section,
+    .ss-recommend-section {
+      padding-bottom: 38px;
+    }
+
+    .samsung-grid-section .container-narrow,
+    .ss-tv-section .ss-tv-wrapper,
+    .ss-favorite-section .favorite-wrapper,
+    .ss-recommend-section .container-narrow {
+      width: min(calc(100% - 28px), 1400px);
+    }
+
+    .samsung-grid-section .grid-card {
+      padding: 24px 14px 48px;
+
+      .product-title {
+        font-size: 18px;
+      }
+
+      .image-wrap {
+        height: 164px;
+      }
+
+      .btn-buy-hover {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    .ss-tv-section .video-as-bg-container {
+      min-height: 430px;
+      aspect-ratio: auto;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.82));
+        pointer-events: none;
+      }
+
+      .text-overlay {
+        top: auto;
+        left: 24px;
+        right: 24px;
+        bottom: 78px;
+        max-width: none;
+        transform: none;
+
+        .tv-title {
+          font-size: clamp(30px, 7vw, 42px);
+          line-height: 1.05;
+        }
+
+        .tv-subtitle {
+          max-width: 520px;
+          margin-bottom: 22px;
+          line-height: 1.45;
+        }
+
+        .tv-actions {
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+      }
+
+      .btn-video-control {
+        left: 24px;
+        bottom: 24px;
+      }
+    }
+
+    .ss-favorite-section .favorite-wrapper {
+      min-height: 520px;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.22) 62%, rgba(0, 0, 0, 0.05));
+        pointer-events: none;
+      }
+
+      .favorite-content {
+        width: min(72%, 520px);
+        padding-left: 6%;
+      }
+    }
+
+    .ss-recommend-section {
+      .recommend-heading {
+        align-items: flex-start;
+        margin-bottom: 20px;
+      }
+
+      .section-title {
+        font-size: clamp(27px, 6vw, 34px);
+      }
+
+      .recommend-carousel .rec-card {
+        flex-basis: min(42vw, 260px);
+        margin-right: 22px;
+
+        .rec-image {
+          height: auto;
+          aspect-ratio: 1;
+          padding: 22px;
+        }
+      }
+    }
+  }
+
+  .phone-showroom-page {
+    .showroom-hero {
+      padding-top: 104px;
+      border-radius: 18px;
+    }
+
+    .showroom-layout {
+      gap: 18px;
+    }
+
+    .showroom-filters {
+      border-radius: 20px;
+    }
+  }
+
+  .brand-phone-detail-page,
+  .product-page-wrapper {
+    overflow-x: hidden;
+  }
+
+  .product-page-wrapper {
+    .product-main-layout,
+    .content-details,
+    .specs-grid,
+    .product-split-section {
+      grid-template-columns: 1fr;
+    }
+
+    .samsung-hero-banner {
+      height: auto;
+      min-height: 560px;
+
+      .hero-left-image {
+        left: 50%;
+        bottom: -22%;
+        width: 96%;
+        height: 66%;
+        transform: translateX(-50%);
+        opacity: 0.42;
+      }
+
+      .hero-right-content {
+        justify-content: center;
+        padding-top: 118px;
+
+        .content-box {
+          width: min(100%, 560px);
+
+          .main-title {
+            font-size: clamp(34px, 8vw, 52px);
+          }
+
+          .sub-title {
+            font-size: clamp(25px, 6vw, 40px);
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 680px) {
+  .container,
+  .container-narrow {
+    width: min(100% - 24px, 1400px);
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .samsung-transparent-header {
+    .main-header .main-header-inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .logo-group {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .main-header .header-actions {
+      grid-column: 1;
+      grid-row: 2;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+
+      .search-bar-wrapper {
+        min-width: 0;
+      }
+
+      .search-bar {
+        width: 100%;
+        min-width: 0;
+
+        input,
+        input:focus {
+          width: 100%;
+          padding-right: 12px;
+        }
+      }
+
+      .action-icons {
+        justify-content: flex-end;
+
+        .icon {
+          width: 36px;
+          height: 36px;
+        }
+      }
+    }
+
+    .main-header .main-nav {
+      grid-row: 3;
+      margin-top: 2px;
+
+      > a,
+      .nav-item.has-mega-menu > .nav-link {
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+    }
+
+    .search-autocomplete-dropdown {
+      left: 0 !important;
+      right: auto !important;
+      width: calc(100vw - 24px) !important;
+    }
+
+    .account-dropdown {
+      position: fixed !important;
+      top: 112px !important;
+      right: 12px !important;
+      width: min(320px, calc(100vw - 24px)) !important;
+    }
+  }
+
+  .samsung-homepage-transparent {
+    .hero-fullscreen {
+      min-height: 66svh;
+    }
+
+    .hero-fullscreen .hero-content-box .hero-actions-small {
+      gap: 12px;
+      flex-wrap: wrap;
+
+      .btn-learn-more-underline,
+      .btn-buy-round-small {
+        font-size: 13px;
+      }
+
+      .btn-buy-round-small {
+        padding: 8px 22px;
+      }
+    }
+
+    .spacer-white {
+      height: 18px;
+    }
+
+    .samsung-grid-section .grid-row {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .samsung-grid-section .grid-card {
+      min-height: 282px;
+      border-radius: 14px;
+
+      .image-wrap {
+        height: 178px;
+      }
+    }
+
+    .ss-tv-section .video-as-bg-container,
+    .ss-favorite-section .favorite-wrapper {
+      border-radius: 18px;
+    }
+
+    .ss-tv-section .video-as-bg-container {
+      min-height: 500px;
+
+      .text-overlay {
+        left: 18px;
+        right: 18px;
+        bottom: 76px;
+
+        .tv-title {
+          font-size: clamp(28px, 9vw, 36px);
+        }
+
+        .tv-subtitle {
+          font-size: 14px;
+        }
+
+        .tv-actions .btn-outline {
+          padding: 9px 18px;
+        }
+      }
+
+      .btn-video-control {
+        left: 18px;
+      }
+    }
+
+    .ss-favorite-section .favorite-wrapper {
+      min-height: 500px;
+
+      .bg-favorite-img {
+        object-position: 58% center;
+      }
+
+      &::after {
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.76));
+      }
+
+      .favorite-content {
+        align-self: flex-end;
+        width: 100%;
+        max-width: none;
+        padding: 0 22px 34px;
+
+        .fav-title {
+          font-size: clamp(30px, 9vw, 40px);
+        }
+
+        .fav-subtitle {
+          font-size: 14px;
+          margin-bottom: 20px;
+        }
+      }
+    }
+
+    .ss-recommend-section {
+      .recommend-heading {
+        gap: 10px;
+      }
+
+      .ai-recommend-badge {
+        font-size: 11px;
+        padding: 8px 11px;
+      }
+
+      .recommend-carousel {
+        padding-bottom: 14px;
+
+        .rec-card {
+          flex-basis: min(78vw, 260px);
+          margin-right: 16px;
+
+          .rec-info {
+            padding-top: 14px;
+          }
+        }
+      }
+
+      .recommend-controls {
+        .rec-progress {
+          max-width: 170px;
+        }
+
+        .rec-arrows button {
+          width: 36px;
+          height: 36px;
+        }
+      }
+    }
+  }
+
+  .phone-showroom-page {
+    .showroom-hero {
+      margin: 8px 8px 16px;
+      padding: 132px 0 26px;
+
+      h1 {
+        width: 100%;
+        font-size: clamp(29px, 9vw, 36px);
+        line-height: 1.08;
+      }
+
+      .showroom-description {
+        max-width: none;
+        font-size: 12px;
+      }
+
+      .brand-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+
+        .brand-pill {
+          flex: 0 0 auto;
+          min-height: 38px;
+          padding: 8px 13px;
+          font-size: 12px;
+        }
+      }
+    }
+
+    .showroom-filters {
+      padding: 14px;
+
+      .filter-block {
+        margin-bottom: 14px;
+        padding-bottom: 14px;
+      }
+
+      .chip-list {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+
+        .filter-chip {
+          flex: 0 0 auto;
+          min-height: 36px;
+          padding: 8px 12px;
+          font-size: 12px;
+        }
+      }
+    }
+
+    .showroom-results .results-toolbar {
+      gap: 10px;
+
+      .sort-control {
+        width: 100%;
+        justify-content: space-between;
+
+        select {
+          max-width: min(210px, 58vw);
+        }
+      }
+    }
+
+    .showroom-card {
+      border-radius: 16px;
+
+      .card-media {
+        min-height: 190px;
+
+        img {
+          max-height: 184px;
+        }
+      }
+
+      .card-body h3 {
+        font-size: 16px;
+      }
+    }
+  }
+
+  .brand-phone-detail-page {
+    .detail-rating-summary,
+    .product-action-strip,
+    .detail-wow-strip,
+    .brand-spec-grid,
+    .detail-enrichment-grid,
+    .tech-card-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  .product-page-wrapper {
+    .product-mask-header,
+    .product-sub-header {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .samsung-hero-banner {
+      min-height: 520px;
+
+      .hero-right-content {
+        padding-top: 104px;
+      }
+
+      .expert-chat-widget {
+        display: none;
+      }
+    }
+  }
+
+  .admin-dashboard,
+  .admin-layout {
+    min-width: 0;
+  }
+
+  .admin-main {
+    padding: 14px !important;
+  }
+
+  .admin-table-wrap {
+    margin-inline: -4px;
+  }
+
+  .ai-chatbot {
+    right: 12px;
+    bottom: 12px;
+
+    .ai-chatbot-panel {
+      width: calc(100vw - 24px);
+      max-height: calc(100svh - 82px);
+      height: min(620px, calc(100svh - 82px));
+      border-radius: 18px;
+    }
+  }
+}
+
+@media (max-width: 420px) {
+  .samsung-transparent-header {
+    .main-header .main-logo {
+      font-size: 21px;
+    }
+
+    .main-header .header-actions {
+      grid-template-columns: minmax(0, 1fr) auto;
+
+      .search-bar input::placeholder {
+        font-size: 12px;
+      }
+
+      .action-icons {
+        gap: 6px;
+      }
+    }
+  }
+
+  .samsung-homepage-transparent {
+    .hero-fullscreen {
+      min-height: 62svh;
+    }
+
+    .ss-tv-section .video-as-bg-container {
+      min-height: 460px;
+    }
+
+    .ss-favorite-section .favorite-wrapper {
+      min-height: 470px;
+    }
+  }
+
+  .phone-showroom-page {
+    .showroom-hero {
+      padding-top: 126px;
+    }
+
+    .showroom-card {
+      .card-foot {
+        gap: 8px;
+      }
+
+      .card-action {
+        min-width: 0;
+      }
+    }
+  }
+}

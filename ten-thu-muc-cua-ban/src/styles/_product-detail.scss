@@ -1,0 +1,1354 @@
+/* =========================================
+   TRANG CHI TIẾT SẢN PHẨM (FINAL VERSION)
+   File: _product-detail.scss
+========================================= */
+
+.product-page-wrapper {
+    background-color: #fff;
+    color: #000;
+    min-height: 100vh;
+    padding-top: 100px;
+    padding-bottom: 100px;
+
+    // 1. Header ẩn/hiện
+    .product-mask-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        background-color: #fff;
+        z-index: 10000;
+        transition: transform 0.3s;
+        border-bottom: 1px solid #e5e5e5;
+        display: flex;
+        align-items: center;
+
+        &.hide {
+            transform: translateY(-100%);
+        }
+
+        &.show {
+            transform: translateY(0);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+
+            .logo {
+                font-size: 24px;
+                font-weight: 900;
+                letter-spacing: 1px;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 30px;
+
+                a {
+                    font-size: 14px;
+                    font-weight: 700;
+                }
+            }
+        }
+    }
+
+    // 2. Sub-header (Thanh tên sản phẩm & Giá)
+    .product-sub-header {
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.98);
+        border-bottom: 1px solid #e5e5e5;
+        z-index: 998;
+
+        .sub-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+
+            .left-info {
+                .badge-new {
+                    color: #1259c3;
+                    font-size: 13px;
+                    font-weight: 700;
+                }
+
+                h2 {
+                    margin: 0;
+                    font-size: 28px;
+                    font-weight: 800;
+                }
+            }
+
+            .right-info {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+
+                .price-info span {
+                    font-weight: 800;
+                    font-size: 16px;
+                }
+
+                .btn-buy-now {
+                    background: #2189ff;
+                    color: #fff;
+                    border: none;
+                    padding: 10px 25px;
+                    border-radius: 25px;
+                    font-weight: 700;
+                    cursor: pointer;
+                }
+
+                .btn-add-cart {
+                    background: transparent;
+                    color: #0f4b9f;
+                    border: 1px solid #0f4b9f;
+                    padding: 10px 22px;
+                    border-radius: 25px;
+                    font-weight: 700;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+    .purchase-feedback {
+        margin-top: 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(31, 129, 84, 0.35);
+        background: rgba(31, 129, 84, 0.1);
+        color: #15663f;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 10px 14px;
+    }
+
+    // 3. Layout nội dung chính (Ảnh & Lựa chọn)
+    .product-main-layout {
+        display: flex;
+        gap: 60px;
+        padding-top: 40px;
+
+        .media-sticky-column {
+            width: 55%;
+            position: sticky;
+            top: 170px;
+
+            .media-gallery {
+                background: #f4f4f4;
+                border-radius: 24px;
+                height: 500px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                img {
+                    max-width: 85%;
+                    max-height: 400px;
+                    object-fit: contain;
+                }
+
+                .nav-btn {
+                    position: absolute;
+                    top: 50%;
+                    width: 40px;
+                    height: 40px;
+                    background: #fff;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    border: 1px solid #ddd;
+                }
+
+                .prev-btn {
+                    left: 20px;
+                }
+
+                .next-btn {
+                    right: 20px;
+                }
+            }
+        }
+
+        .info-scroll-column {
+            width: 45%;
+
+            .option-section {
+                margin-bottom: 30px;
+
+                h3 {
+                    font-size: 18px;
+                    font-weight: 700;
+                    margin-bottom: 15px;
+                }
+
+                .option-box {
+                    border: 1px solid #ccc;
+                    padding: 18px;
+                    border-radius: 12px;
+                    margin-bottom: 10px;
+                    display: flex;
+                    justify-content: space-between;
+                    cursor: pointer;
+
+                    &.active {
+                        border: 2px solid #2189ff;
+                    }
+                }
+
+                .color-circles {
+                    display: flex;
+                    gap: 12px;
+
+                    .color-swatch-wrap {
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 50%;
+                        border: 2px solid transparent;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+
+                        .color-circle {
+                            width: 30px;
+                            height: 30px;
+                            border-radius: 50%;
+                        }
+
+                        &.active {
+                            border-color: #2189ff;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // 4. Samsung Care+
+    .samsung-care-section {
+        margin-top: 60px;
+        padding-top: 40px;
+        border-top: 1px solid #eee;
+
+        .care-cards-wrapper {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+
+            .care-card {
+                border: 1px solid #ddd;
+                padding: 20px;
+                border-radius: 12px;
+                cursor: pointer;
+
+                &.active {
+                    border: 2px solid #2189ff;
+                }
+            }
+        }
+    }
+
+    // 5. Ưu đãi trực tuyến (Carousel)
+    .online-benefits-section {
+        margin-top: 60px;
+        padding-bottom: 40px;
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #000;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        .benefits-carousel-wrapper {
+            position: relative;
+
+            .benefits-carousel {
+                display: flex;
+                gap: 20px;
+                overflow-x: auto;
+                padding-bottom: 20px;
+                scroll-behavior: smooth;
+
+                &::-webkit-scrollbar {
+                    display: none;
+                }
+
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+
+                .benefit-card {
+                    flex: 0 0 300px;
+                    border: 1px solid #e5e5e5;
+                    border-radius: 16px;
+                    padding: 35px 30px;
+                    background-color: #fff;
+                    display: flex;
+                    flex-direction: column;
+                    transition: box-shadow 0.2s;
+
+                    &:hover {
+                        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+                    }
+
+                    /* 📍 THUỐC ĐẶC TRỊ BỆNH ICON KHỔNG LỒ NẰM Ở ĐÂY NÀY */
+                    .icon-box {
+                        width: 54px;
+                        height: 54px;
+                        background-color: #f4f6f8;
+                        border-radius: 12px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-bottom: 25px;
+
+                        svg {
+                            width: 28px;
+                            height: 28px;
+                            color: #000;
+                        }
+
+                        /* Khóa chặt kích thước SVG */
+                        .sc-text {
+                            font-weight: 900;
+                            font-size: 18px;
+                            color: #000;
+                        }
+                    }
+
+                    h4 {
+                        font-size: 20px;
+                        font-weight: 800;
+                        color: #000;
+                        margin: 0 0 15px 0;
+                        line-height: 1.3;
+                    }
+
+                    p {
+                        font-size: 14px;
+                        color: #555;
+                        line-height: 1.5;
+                        margin: 0;
+                    }
+
+                    .learn-more-link {
+                        margin-top: 15px;
+                        font-size: 14px;
+                        font-weight: 700;
+                        color: #000;
+                        text-decoration: underline;
+                        text-underline-offset: 4px;
+                    }
+                }
+            }
+
+            /* Nút mũi tên Trái/Phải thông minh lơ lửng */
+            .nav-arrow {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 46px;
+                height: 46px;
+                background-color: #fff;
+                border: 1px solid #eaeaea;
+                color: #000;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                z-index: 100;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background-color: #f8f8f8;
+                    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+                }
+
+                &.left-arrow {
+                    left: -15px;
+                }
+
+                &.right-arrow {
+                    right: -15px;
+                }
+            }
+        }
+
+        /* Thanh cuộn ngang dưới đáy */
+        .benefits-progress {
+            margin-top: 10px;
+            width: 100%;
+            height: 2px;
+            background-color: #e5e5e5;
+            position: relative;
+
+            .progress-bar-fill {
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 25%;
+                background-color: #000;
+            }
+        }
+    }
+
+    /* =========================================
+       📍 6. KHỐI MỞ HỘP SIÊU PHẨM (CHIA CỘT)
+    ========================================= */
+    .product-unboxing-section {
+        margin-top: 60px;
+        padding: 50px 0;
+        border-top: 1px solid #e5e5e5;
+
+        .unboxing-title-wrap {
+            margin-bottom: 40px;
+
+            h3 {
+                font-size: 32px;
+                font-weight: 800;
+                color: #000;
+                letter-spacing: -0.5px;
+                margin: 0;
+            }
+        }
+
+        .unboxing-main-grid {
+            display: grid;
+            grid-template-columns: 2.8fr 1fr; // Chia tỉ lệ 65% trái - 35% phải
+            gap: 20px;
+            align-items: center;
+
+            // CỘT TRÁI: ẢNH SẢN PHẨM
+            .unboxing-items-column {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                .single-image-wrap {
+                    width: 100%;
+                    max-width: none;
+
+                    img {
+                        width: 100%;
+                        height: auto;
+                        object-fit: contain;
+                        display: block;
+                    }
+                }
+            }
+
+            // CỘT PHẢI: THÔNG TIN (GỌN GÀNG, CHUẨN HÌNH MẪU CỦA BÁC)
+            .purchase-summary-column {
+                width: 100%;
+                max-width: 380px;
+                /* 📍 Ép chiều rộng nhỏ lại cho thon gọn */
+                margin-left: auto;
+                /* Đẩy khối này sang phải một chút cho cân đối với ảnh */
+
+                /* Hộp xám chứa thông tin */
+                .summary-info-box {
+                    background-color: #f7f7f7;
+                    /* Màu xám nhạt y hệt mẫu */
+                    border-radius: 16px;
+                    padding: 25px 20px;
+                    margin-bottom: 20px;
+
+                    .product-identity {
+                        margin-bottom: 20px;
+
+                        h4 {
+                            font-size: 22px;
+                            font-weight: 800;
+                            color: #000;
+                            margin: 0 0 5px 0;
+                        }
+
+                        .product-sku {
+                            font-size: 12px;
+                            color: #888;
+                            margin: 0;
+                            font-weight: 500;
+                        }
+                    }
+
+                    .specs-price-wrap {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        padding-bottom: 15px;
+                        border-bottom: 1px solid #e0e0e0;
+                        margin-bottom: 15px;
+
+                        .current-specs {
+                            font-size: 14px;
+                            color: #000;
+                            font-weight: 700;
+                        }
+
+                        .current-price {
+                            font-size: 22px;
+                            font-weight: 800;
+                            color: #000;
+                        }
+                    }
+
+                    .rewards-text {
+                        font-size: 12px;
+                        color: #666;
+                        margin: 0;
+                        font-weight: 500;
+                    }
+                }
+
+                /* Nút mua và các link bên dưới (Nằm ngoài hộp xám) */
+                .summary-actions-box {
+                    .summary-button-row {
+                        display: grid;
+                        gap: 10px;
+                    }
+
+                    .btn-buy-now-blue {
+                        width: 100%;
+                        background-color: #2189ff;
+                        color: #fff;
+                        border: none;
+                        border-radius: 30px;
+                        padding: 12px;
+                        font-size: 15px;
+                        font-weight: 700;
+                        cursor: pointer;
+                        transition: background-color 0.2s;
+                        margin-bottom: 15px;
+
+                        &:hover {
+                            background-color: #0c6df0;
+                        }
+                    }
+
+                    .btn-add-cart-blue {
+                        width: 100%;
+                        background: #fff;
+                        color: #1259c3;
+                        border: 1px solid #1259c3;
+                        border-radius: 30px;
+                        padding: 12px;
+                        font-size: 15px;
+                        font-weight: 700;
+                        cursor: pointer;
+                        margin-bottom: 15px;
+
+                        &:hover {
+                            background: rgba(18, 89, 195, 0.08);
+                        }
+                    }
+
+                    .post-actions-info {
+                        text-align: center;
+
+                        .delivery-note-blue {
+                            font-size: 12px;
+                            color: #1259c3;
+                            line-height: 1.4;
+                            margin: 0 0 10px 0;
+                            font-weight: 600;
+                        }
+
+                        .btn-chat-link {
+                            color: #000;
+                            font-size: 13px;
+                            font-weight: 700;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 6px;
+                            transition: color 0.2s;
+
+                            &:hover {
+                                color: #1259c3;
+                            }
+
+                            svg {
+                                width: 14px;
+                                height: 14px;
+                            }
+
+                            /* Icon chat nhỏ nhắn */
+                        }
+                    }
+                }
+            }
+        }
+
+        // CHÚ THÍCH DƯỚI ĐÁY
+        .unboxing-footer-notes {
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid #e5e5e5;
+
+            .notes-list {
+                list-style-type: decimal;
+                padding-left: 20px;
+                margin: 0 0 10px 0;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px 20px;
+
+                li {
+                    font-size: 12px;
+                    color: #555;
+                    font-weight: 500;
+
+                    &::after {
+                        content: '|';
+                        margin-left: 20px;
+                        color: #ccc;
+                    }
+
+                    &:last-child::after {
+                        content: '';
+                        margin-left: 0;
+                    }
+                }
+            }
+
+            .disclaimer-note {
+                font-size: 11px;
+                color: #555;
+                margin: 0;
+                font-weight: 500;
+            }
+        }
+    }
+
+    /* =========================================
+       📍 KHỐI QUÀ TẶNG VÀ ƯU ĐÃI
+    ========================================= */
+    .gifts-offers-section {
+        margin-top: 60px;
+        margin-bottom: 60px;
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #000;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; // Chia 2 cột bằng nhau
+            gap: 20px;
+
+            .offer-card {
+                border: 1px solid #e5e5e5;
+                border-radius: 16px;
+                padding: 25px;
+                background-color: #fff;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start; // Dóng từ trên xuống
+                transition: box-shadow 0.2s, border-color 0.2s;
+
+                &:hover {
+                    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+                    border-color: #ccc;
+                }
+
+                .offer-info {
+                    flex: 1;
+                    padding-right: 20px;
+
+                    .offer-tag {
+                        display: inline-block;
+                        color: #1259c3; // Màu xanh Samsung
+                        font-size: 12px;
+                        font-weight: 700;
+                        margin-bottom: 10px;
+                    }
+
+                    .offer-title {
+                        font-size: 18px;
+                        font-weight: 800;
+                        color: #000;
+                        margin: 0 0 10px 0;
+                        line-height: 1.3;
+                    }
+
+                    .offer-desc {
+                        font-size: 14px;
+                        color: #555;
+                        margin: 0 0 12px 0;
+                        line-height: 1.4;
+                    }
+
+                    .offer-link {
+                        font-size: 14px;
+                        font-weight: 700;
+                        color: #000;
+                        text-decoration: underline;
+                        text-underline-offset: 4px;
+                        text-decoration-thickness: 1.5px;
+                        display: inline-block;
+                        margin-top: 5px;
+
+                        &:hover {
+                            color: #1259c3;
+                        }
+                    }
+                }
+
+                .offer-icon {
+                    width: 50px;
+                    flex-shrink: 0; // Đảm bảo icon không bị bóp méo
+                    display: flex;
+                    justify-content: center;
+
+                    svg {
+                        width: 100%;
+                        height: auto;
+                    }
+                }
+            }
+        }
+    }
+
+    /* =========================================
+       📍 7. KHỐI XEM KÍCH THƯỚC THỰC TẾ
+    ========================================= */
+    .actual-size-section {
+        margin-top: 40px;
+        margin-bottom: 60px;
+        border-top: 1px solid #e5e5e5;
+        border-bottom: 1px solid #e5e5e5;
+        padding: 20px 0;
+
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 15px 0;
+
+            h3 {
+                font-size: 22px;
+                font-weight: 800;
+                color: #000;
+                margin: 0;
+                letter-spacing: -0.5px;
+            }
+
+            .chevron-icon {
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: transform 0.3s ease; // Hiệu ứng xoay mũi tên mượt
+
+                svg {
+                    width: 22px;
+                    height: 22px;
+                    color: #000;
+                }
+
+                // Quay ngược mũi tên lên khi mở
+                &.open {
+                    transform: rotate(180deg);
+                }
+            }
+        }
+
+        .accordion-content {
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, opacity 0.4s ease, margin 0.4s ease;
+            max-height: 0;
+            opacity: 0;
+            margin-top: 0;
+
+            &.show {
+                max-height: 1000px; // Khống chế độ cao mở ra
+                opacity: 1;
+                margin-top: 20px;
+                margin-bottom: 20px;
+            }
+
+            .image-wrapper {
+                // background-color: #f7f7f7; // Nền xám nhạt đằng sau cái điện thoại y hệt ảnh mẫu
+                // border-radius: 20px;
+                // padding: 40px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                img {
+                    max-width: 100%;
+                    height: auto;
+                    display: block;
+                    mix-blend-mode: multiply; // Nhẫn thuật lọc nền trắng của ảnh (nếu có)
+                }
+            }
+        }
+    }
+
+    /* =========================================
+       📍 8. KHỐI CÁC TÍNH NĂNG NỔI BẬT
+    ========================================= */
+    .highlight-features-section {
+        margin-top: 20px;
+        margin-bottom: 60px;
+        border-bottom: 1px solid #e5e5e5;
+        padding-bottom: 20px;
+
+        // Dùng chung style Header đóng/mở với khối Kích thước
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 25px 0;
+
+            h3 {
+                font-size: 26px;
+                font-weight: 800;
+                color: #000;
+                margin: 0;
+                letter-spacing: -0.5px;
+            }
+
+            .chevron-icon {
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: transform 0.3s ease;
+
+                svg {
+                    width: 24px;
+                    height: 24px;
+                    color: #000;
+                }
+
+                &.open {
+                    transform: rotate(180deg);
+                }
+
+                // Mũi tên quay lên khi mở
+            }
+        }
+
+        .accordion-content {
+            overflow: hidden;
+            transition: max-height 0.6s ease-in-out, opacity 0.4s ease;
+            max-height: 0;
+            opacity: 0;
+
+            &.show {
+                max-height: 1500px; // Đủ dài để chứa cả lưới tính năng
+                opacity: 1;
+                padding-top: 20px;
+                padding-bottom: 40px;
+            }
+
+            // Lưới hiển thị 2 cột y hệt mẫu
+            .features-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 50px 80px; // Khoảng cách dọc 50px, ngang 80px rộng rãi
+
+                .feature-item {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 25px; // Khoảng cách giữa icon và chữ
+
+                    .feat-icon {
+                        width: 44px;
+                        flex-shrink: 0; // Đảm bảo icon không bị bóp méo
+
+                        svg {
+                            width: 100%;
+                            height: auto;
+                        }
+                    }
+
+                    .feat-text {
+                        h4 {
+                            font-size: 18px;
+                            font-weight: 800;
+                            color: #000;
+                            margin: 0 0 15px 0;
+                            line-height: 1.4;
+                        }
+
+                        p {
+                            font-size: 14px;
+                            color: #444;
+                            line-height: 1.6;
+                            margin: 0;
+
+                            sup {
+                                font-size: 10px;
+                                vertical-align: super;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* =========================================
+       📍 KHỐI MÔ HÌNH 360 ĐỘ TƯƠNG TÁC
+    ========================================= */
+    .product-3d-view-section {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        min-height: 650px;
+        background: radial-gradient(circle at center, #fff 0%, #f7f7f7 70%);
+        overflow: hidden;
+        margin-top: 60px;
+
+        .three-d-canvas-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            cursor: grab;
+
+            &:active {
+                cursor: grabbing;
+            }
+        }
+
+        .ui-overlay-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            padding: 100px 0;
+            display: flex;
+            flex-direction: column;
+            pointer-events: none; // Cho phép click xuyên xuống 3D
+
+            .top-content-wrap {
+                text-align: center;
+                pointer-events: auto;
+
+                .main-3d-title {
+                    font-size: 40px;
+                    font-weight: 800;
+                    color: #000;
+                    max-width: 600px;
+                    margin: 0 auto;
+                    line-height: 1.2;
+                    letter-spacing: -1px;
+                }
+            }
+
+            .three-sixty-icon-box {
+                position: absolute;
+                top: 40px;
+                right: 40px;
+                width: 70px;
+                height: 70px;
+                opacity: 0.6;
+                pointer-events: auto;
+            }
+
+            .expert-chat-ui-wrap {
+                position: absolute;
+                bottom: 40px;
+                right: 40px;
+                display: flex;
+                align-items: flex-end;
+                gap: 20px;
+                pointer-events: auto;
+
+                .expert-message-popup {
+                    background-color: #f1f3f5;
+                    border-radius: 16px 16px 0 16px;
+                    padding: 20px 25px;
+                    width: 250px;
+                    position: relative;
+                    transition: all 0.4s ease;
+                    transform-origin: bottom right;
+
+                    &.show {
+                        opacity: 1;
+                        transform: scale(1);
+                    }
+
+                    &.hide {
+                        opacity: 0;
+                        transform: scale(0);
+                    }
+
+                    .btn-close-popup {
+                        position: absolute;
+                        top: 12px;
+                        right: 12px;
+                        background: none;
+                        border: none;
+                        color: #adb5bd;
+                        cursor: pointer;
+                        font-size: 14px;
+
+                        &:hover {
+                            color: #868e96;
+                        }
+                    }
+
+                    .popup-text {
+                        font-size: 13px;
+                        color: #343a40;
+                        margin: 0;
+                        line-height: 1.5;
+                        font-weight: 500;
+                    }
+                }
+
+                .expert-avatar-n-dot {
+                    width: 60px;
+                    height: 60px;
+                    position: relative;
+                    cursor: pointer;
+
+                    .avatar-img {
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 50%;
+                        object-fit: cover;
+                        border: 3px solid #fff;
+                        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+                        transition: transform 0.3s;
+
+                        &:hover {
+                            transform: scale(1.05);
+                        }
+                    }
+
+                    .active-dot {
+                        position: absolute;
+                        bottom: 0;
+                        right: 0;
+                        width: 18px;
+                        height: 18px;
+                        background-color: #3ae28f;
+                        border-radius: 50%;
+                        border: 3px solid #fff;
+                    }
+                }
+            }
+        }
+    }
+
+    /* =========================================
+       📍 9. HEADER PHỤ TÍNH NĂNG & HERO BANNER
+    ========================================= */
+    .samsung-sub-header-sticky {
+        position: sticky;
+        top: 60px;
+        z-index: 999;
+        background: #fff;
+
+        .top-row {
+            border-bottom: 1px solid #f0f0f0;
+            padding: 15px 0;
+
+            /* Căn giữa và giới hạn chiều rộng */
+            .row-flex {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            .left-name h2 {
+                font-size: 20px;
+                font-weight: 700;
+                margin: 0;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                cursor: pointer;
+
+                svg {
+                    transition: transform 0.3s;
+                }
+
+                &:hover svg {
+                    transform: translateY(3px);
+                }
+            }
+
+            .right-menu {
+                display: flex;
+                align-items: center;
+                gap: 25px;
+
+                .nav-link {
+                    font-size: 12px;
+                    font-weight: 700;
+                    color: #000;
+                    text-decoration: none;
+
+                    &:hover {
+                        color: #2189ff;
+                    }
+                }
+
+                .btn-buy-blue {
+                    background: #2189ff;
+                    color: #fff;
+                    font-weight: 700;
+                    font-size: 14px;
+                    border: none;
+                    border-radius: 30px;
+                    padding: 8px 20px;
+                    cursor: pointer;
+
+                    &:hover {
+                        background: #1259c3;
+                    }
+                }
+            }
+        }
+
+        .bottom-row-tabs {
+            padding-top: 15px;
+            border-bottom: 1px solid #e0e0e0;
+
+            /* 📍 THUỐC ĐẶC TRỊ LỖI DÍNH CHỮ NẰM Ở ĐÂY */
+            .container {
+                display: flex;
+                /* Dàn hàng ngang */
+                gap: 40px;
+                /* Cách nhau 40px */
+                align-items: center;
+                max-width: 1400px;
+                /* Căn giữa lề giống Header chính */
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            .tab-item {
+                background: none;
+                border: none;
+                padding-bottom: 15px;
+                font-size: 14px;
+                font-weight: 600;
+                color: #555;
+                cursor: pointer;
+                position: relative;
+
+                &.active {
+                    color: #000;
+                    font-weight: 700;
+                }
+
+                &.active::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -1px;
+                    left: 0;
+                    width: 100%;
+                    height: 2px;
+                    background: #000;
+                }
+
+                &:hover {
+                    color: #000;
+                }
+            }
+        }
+    }
+
+    .samsung-hero-banner {
+        position: relative;
+        width: 100%;
+        height: 80vh;
+        min-height: 600px;
+        background-color: #f4f4f4;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+
+        .hero-left-image {
+            position: absolute;
+            left: -5%;
+            bottom: -15%;
+            width: 60%;
+            height: 120%;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                transform: rotate(-10deg);
+            }
+        }
+
+        .hero-right-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: flex-end;
+
+            .content-box {
+                width: 45%;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+                .main-title {
+                    font-size: 55px;
+                    font-weight: 800;
+                    color: #000;
+                    margin: 0 0 5px 0;
+                    letter-spacing: -2px;
+                }
+
+                .sub-title {
+                    font-size: 45px;
+                    font-weight: 500;
+                    color: #000;
+                    margin: 0 0 30px 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+
+                    .icon-ai {
+                        width: 35px;
+                        height: 35px;
+                    }
+                }
+
+                .btn-buy-outline {
+                    background: transparent;
+                    color: #000;
+                    font-size: 16px;
+                    font-weight: 700;
+                    border: 2px solid #000;
+                    border-radius: 30px;
+                    padding: 12px 35px;
+                    margin-bottom: 30px;
+                    cursor: pointer;
+                    transition: 0.3s;
+
+                    &:hover {
+                        background: #000;
+                        color: #fff;
+                    }
+                }
+
+                .review-stars {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+
+                    .stars {
+                        color: #f39c12;
+                        font-size: 16px;
+                        letter-spacing: 2px;
+                    }
+
+                    .text {
+                        font-size: 13px;
+                        color: #2189ff;
+                        font-weight: 600;
+                    }
+                }
+            }
+        }
+
+        .expert-chat-widget {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            z-index: 10;
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+
+            .chat-tooltip {
+                background: #fff;
+                border-radius: 12px 12px 0 12px;
+                padding: 15px 20px;
+                width: 220px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                position: relative;
+            }
+
+            .chat-tooltip p {
+                font-size: 12px;
+                color: #333;
+                margin: 0;
+                line-height: 1.5;
+                font-weight: 500;
+            }
+
+            .chat-tooltip .btn-close {
+                position: absolute;
+                top: 8px;
+                right: 8px;
+                background: none;
+                border: none;
+                font-size: 12px;
+                color: #999;
+                cursor: pointer;
+            }
+
+            .chat-avatar {
+                position: relative;
+                width: 55px;
+                height: 55px;
+                cursor: pointer;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 50%;
+                    border: 2px solid #2ae876;
+                    padding: 2px;
+                    background: #fff;
+                }
+
+                .dot-online {
+                    position: absolute;
+                    bottom: 0;
+                    right: 2px;
+                    width: 14px;
+                    height: 14px;
+                    background: #2ae876;
+                    border: 2px solid #fff;
+                    border-radius: 50%;
+                }
+            }
+        }
+    }
+}

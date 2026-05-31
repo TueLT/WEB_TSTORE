@@ -1,0 +1,1689 @@
+/* --- SETUP CHUNG --- */
+
+
+
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #fff;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: 'Inter', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.star-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    line-height: 1;
+
+    span {
+        color: #ffc20a;
+        font-size: 14px;
+    }
+
+    span.filled {
+        color: #ffc20a;
+    }
+
+    &.star-rating--md span {
+        font-size: 18px;
+    }
+
+    &.star-rating--lg span {
+        font-size: 24px;
+    }
+}
+
+.star-rating-input {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    .star-rating-input__button {
+        width: 30px;
+        height: 30px;
+        border: none;
+        background: transparent;
+        color: #c6cbd6;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        line-height: 1;
+        padding: 0;
+        transition: color 0.18s ease, transform 0.18s ease;
+
+        &:hover:not(:disabled),
+        &.active {
+            color: #ffc20a;
+            transform: translateY(-1px);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.65;
+        }
+    }
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.auth-toast {
+    position: fixed;
+    top: 88px;
+    right: 24px;
+    z-index: 10010;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+    animation: auth-toast-in 0.28s ease;
+}
+
+.auth-toast--success {
+    background-color: #0f8c46;
+    color: #fff;
+}
+
+.auth-toast--error {
+    background-color: #c81e2d;
+    color: #fff;
+}
+
+@keyframes auth-toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- HEADER TRONG SUỐT (NẰM TRÊN NỀN) --- */
+.samsung-transparent-header {
+   /* 1. KHUNG HEADER CỐ ĐỊNH BAN ĐẦU */
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background-color: #fff; /* Nền trắng luôn */
+    border-bottom: 1px solid #e5e5e5;
+    transition: transform 0.3s ease-in-out, opacity 0.25s ease-in-out;
+
+    /* 2. MÀU CHỮ LUÔN ĐEN */
+    .main-logo, 
+    .utility-link, 
+    .nav-link, 
+    .main-nav > a {
+        color: #000; 
+        transition: color 0.3s ease;
+    }
+
+    svg {
+        color: #000;
+        transition: color 0.3s ease;
+    }
+
+    /* Hiệu ứng hover chữ: ra màu xanh Samsung */
+    .nav-link:hover, 
+    .main-nav > a:hover {
+        color: #1259c3;
+    }
+
+    /* 3. TRẠNG THÁI BỊ ẨN (Khi cuộn chuột xuống) */
+    &.hidden {
+        transform: translateY(calc(-100% - 8px));
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* === TRẠNG THÁI TRANG CHỦ KHI CHƯA CUỘN === */
+    &.is-home:not(.scrolled) {
+        background-color: transparent !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+        
+        .main-logo, 
+        .utility-link, 
+        .nav-link, 
+        .main-nav > a {
+            color: #fff !important; 
+        }
+
+        svg {
+            color: #fff !important;
+        }
+
+        .header-actions .search-bar input {
+             background-color: rgba(255, 255, 255, 0.2);
+             color: #fff;
+             border-color: rgba(255, 255, 255, 0.4);
+             
+             &::placeholder { color: #ddd; }
+        }
+    }
+
+    /* Utility Bar */
+    .utility-bar {
+        padding: 12px 0;
+
+        .utility-inner {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .utility-link {
+            font-size: 12px;
+            font-weight: 600;
+            transition: opacity 0.2s;
+
+            &:hover {
+                color: #1259c3;
+            }
+        }
+    }
+
+    /* Header chính */
+    .main-header {
+        .main-header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .main-logo {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #000;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 25px;
+
+            a {
+                color: #000;
+                font-size: 14px;
+                font-weight: 700;
+                transition: color 0.2s;
+
+                &:hover {
+                    color: #1259c3;
+                }
+            }
+        }
+
+        /* Các nút hành động */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+
+            .search-bar {
+                position: relative;
+                display: flex;
+                align-items: center;
+                margin: 0;
+
+                input {
+                    background-color: #f5f5f5;
+                    border: 1px solid #ddd;
+                    border-radius: 30px;
+                    color: #000;
+                    padding: 8px 15px 8px 38px;
+                    width: 160px;
+                    outline: none;
+                    transition: width 0.3s, border-color 0.3s;
+
+                    &::placeholder {
+                        color: #555;
+                        font-weight: 500;
+                    }
+
+                    &:focus {
+                        width: 220px;
+                        background-color: rgba(255, 255, 255, 0.25);
+                        border-color: #fff;
+                    }
+                }
+
+                .search-submit-btn {
+                    position: absolute;
+                    left: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: none;
+                    background: transparent;
+                    padding: 0;
+                    cursor: pointer;
+                    color: inherit;
+                }
+            }
+
+            .action-icons {
+                display: flex;
+                gap: 15px;
+
+                .icon {
+                    color: #fff;
+                    transition: opacity 0.2s;
+                    cursor: pointer;
+                    border: none;
+                    background: transparent;
+                    padding: 0;
+                    display: flex;
+                    align-items: center;
+
+                    &:hover {
+                        opacity: 0.7;
+                    }
+                }
+
+                .icon.cart {
+                    position: relative;
+
+                    .cart-item-count-badge {
+                        position: absolute;
+                        top: -7px;
+                        right: -10px;
+                        min-width: 18px;
+                        height: 18px;
+                        border-radius: 999px;
+                        background: #d3153b;
+                        color: #fff;
+                        font-size: 10px;
+                        font-weight: 800;
+                        line-height: 18px;
+                        text-align: center;
+                        padding: 0 5px;
+                        box-shadow: 0 4px 10px rgba(211, 21, 59, 0.35);
+                    }
+                }
+
+                .account-menu-wrapper {
+                    position: relative;
+
+                    .account-trigger {
+                        width: 38px;
+                        height: 38px;
+                        justify-content: center;
+                        border-radius: 50%;
+                        transition: background-color 0.24s ease, box-shadow 0.24s ease, color 0.24s ease, opacity 0.2s;
+
+                        &:hover {
+                            opacity: 1;
+                            background-color: rgba(18, 89, 195, 0.11);
+                        }
+                    }
+
+                    .account-dropdown {
+                        position: absolute;
+                        top: calc(100% + 16px);
+                        right: -8px;
+                        width: 280px;
+                        background: linear-gradient(150deg, #ffffff 0%, #f4f8ff 100%);
+                        border: 1px solid rgba(18, 89, 195, 0.2);
+                        border-radius: 18px;
+                        box-shadow: 0 22px 52px rgba(9, 33, 77, 0.2);
+                        backdrop-filter: blur(10px);
+                        padding: 12px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 8px;
+                        opacity: 0;
+                        visibility: hidden;
+                        transform: translateY(-6px) scale(0.98);
+                        transform-origin: top right;
+                        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+                        pointer-events: none;
+                        z-index: 1002;
+
+                        &::before {
+                            content: '';
+                            position: absolute;
+                            top: -8px;
+                            right: 20px;
+                            width: 14px;
+                            height: 14px;
+                            background: #f7faff;
+                            border-left: 1px solid rgba(18, 89, 195, 0.2);
+                            border-top: 1px solid rgba(18, 89, 195, 0.2);
+                            transform: rotate(45deg);
+                        }
+                    }
+
+                    .account-dropdown-header {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        padding: 2px 2px 8px;
+                    }
+
+                    .account-avatar-badge {
+                        width: 38px;
+                        height: 38px;
+                        border-radius: 12px;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: linear-gradient(135deg, #103d88 0%, #2f79ff 100%);
+                        color: #fff;
+                        font-size: 16px;
+                        font-weight: 800;
+                        letter-spacing: 0.2px;
+                        box-shadow: 0 8px 20px rgba(18, 89, 195, 0.26);
+                    }
+
+                    .account-meta {
+                        min-width: 0;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 2px;
+                    }
+
+                    .account-meta-label {
+                        font-size: 10px;
+                        line-height: 1;
+                        font-weight: 700;
+                        letter-spacing: 0.7px;
+                        text-transform: uppercase;
+                        color: #4a638d;
+                    }
+
+                    .account-user-name {
+                        display: block;
+                        max-width: 190px;
+                        color: #0f1b34;
+                        font-size: 14px;
+                        font-weight: 700;
+                        line-height: 1.35;
+                        text-align: left;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+
+                    .account-dropdown-divider {
+                        height: 1px;
+                        background: linear-gradient(90deg, rgba(18, 89, 195, 0.16), rgba(18, 89, 195, 0.02));
+                    }
+
+                    .account-dropdown-item {
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-start;
+                        gap: 10px;
+                        min-height: 42px;
+                        width: 100%;
+                        border: none;
+                        background: transparent;
+                        cursor: pointer;
+                        padding: 0 12px;
+                        border-radius: 12px;
+                        font-size: 14px;
+                        font-weight: 700;
+                        color: #0f1b34;
+                        text-align: left;
+                        font-family: 'Inter', sans-serif;
+                        transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+                        .account-item-icon {
+                            width: 18px;
+                            height: 18px;
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            color: #2359bb;
+                            flex-shrink: 0;
+                        }
+
+                        &:hover {
+                            background: #ebf2ff;
+                            color: #0d2f6b;
+                            transform: translateX(2px);
+                            opacity: 1;
+                        }
+
+                        &.primary {
+                            background: linear-gradient(135deg, #0f4dc6 0%, #2a72ff 100%);
+                            color: #fff;
+                            box-shadow: 0 10px 20px rgba(17, 77, 198, 0.22);
+
+                            .account-item-icon {
+                                color: #fff;
+                            }
+
+                            &:hover {
+                                background: linear-gradient(135deg, #0b3fa5 0%, #215fd3 100%);
+                                color: #fff;
+                                transform: translateX(0);
+                            }
+                        }
+
+                        &.danger {
+                            color: #9d1521;
+                            background: #fff0f2;
+                            border: 1px solid #f5c7ce;
+
+                            .account-item-icon {
+                                color: #b81e2c;
+                            }
+
+                            &:hover {
+                                background: #ffe3e7;
+                                color: #8a0f1b;
+                                transform: translateX(0);
+                            }
+                        }
+                    }
+
+                    &.open {
+                        .account-trigger {
+                            background-color: #102f67;
+                            color: #fff;
+                            box-shadow: 0 8px 18px rgba(16, 47, 103, 0.32);
+                        }
+
+                        .account-dropdown {
+                            opacity: 1;
+                            visibility: visible;
+                            pointer-events: auto;
+                            transform: translateY(0) scale(1);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* --- TRANG CHỦ: HERO NỀN ẢNH VỚI CỤM NÚT BÉ NÉP TRÁI --- */
+/* --- TRANG CHỦ: CÁC KHỐI HERO NỀN ẢNH TOÀN MÀN HÌNH --- */
+/* --- SETUP CHUNG --- */
+// ... (Phần setup body và a giữ nguyên)
+
+/* --- HEADER TRONG SUỐT (NẰM TRÊN NỀN) --- */
+// ... (Phần CSS header trong suốt giữ nguyên)
+
+/* --- TRANG CHỦ: CÁC KHỐI HERO NỀN ẢNH NÂNG CẤP --- */
+/* --- TRANG CHỦ: TẤT CẢ CÁC KHỐI --- */
+.samsung-homepage-transparent {
+    background-color: #ffffff;
+    /* Nền trắng tinh */
+
+    /* =========================================
+     1. BASE CLASS CHO KHỐI 1 & KHỐI 2
+     ========================================= */
+    .hero-fullscreen {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        // overflow: hidden;
+
+        /* Lớp mờ nhẹ lót dưới chữ cho dễ đọc */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+
+        .hero-content-box {
+            max-width: 600px;
+            position: absolute;
+            top: 60%;
+            transform: translateY(-50%);
+            z-index: 2;
+
+            /* ĐÂY CHÍNH LÀ ĐOẠN CSS CỦA NÚT BẤM BỊ MẤT LÚC NÃY NÀY BÁC: */
+            .hero-actions-small {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                /* Khoảng cách tách 2 nút */
+                margin-top: 15px;
+
+                .btn-learn-more-underline {
+                    font-size: 15px;
+                    font-weight: 700;
+                    color: #fff;
+                    text-decoration: underline;
+                    text-underline-offset: 6px;
+                    text-decoration-thickness: 1.5px;
+                    transition: opacity 0.2s;
+                    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+
+                    &:hover {
+                        opacity: 0.7;
+                    }
+                }
+
+                .btn-buy-round-small {
+                    display: inline-block;
+                    background-color: transparent;
+                    color: #fff;
+                    border: 1.5px solid #fff;
+                    /* Viền trắng */
+                    padding: 8px 30px;
+                    border-radius: 30px;
+                    /* Bo tròn */
+                    font-size: 15px;
+                    font-weight: 700;
+                    transition: all 0.2s;
+                    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+
+                    &:hover {
+                        background-color: #fff;
+                        color: #000;
+                        text-shadow: none;
+                    }
+                }
+            }
+        }
+    }
+
+    /* --- Căn lề riêng cho Khối 1 --- */
+    .hero-1 {
+        transition: transform 0.3s ease-out;
+
+        .hero-content-box {
+            top: 70%;
+
+            &.left-align {
+                left: 10%;
+            }
+        }
+    }
+
+    /* --- Căn lề riêng cho Khối 2 --- */
+    .hero-2 {
+        width: calc(100% - 60px);
+        max-width: 1400px;
+        margin: 0 auto;
+
+        .hero-content-box {
+            &.right-align {
+                right: 10%;
+            }
+        }
+    }
+
+    /* =========================================
+     2. VẠCH NGĂN CÁCH MÀU TRẮNG
+     ========================================= */
+    .spacer-white {
+        width: 100%;
+        height: 30px;
+        background-color: #fff;
+    }
+
+   /* =========================================
+         3. KHỐI 3: LƯỚI 4 SẢN PHẨM (GRID)
+         ========================================= */
+        .samsung-grid-section {
+            background-color: #fff;
+            padding-bottom: 60px;
+
+            .container-narrow {
+                width: calc(100% - 60px);
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+
+            .grid-row {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+
+            .grid-card {
+                position: relative;
+                background-color: #f4f4f4;
+                padding: 30px 15px 50px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                transition: all 0.3s ease;
+                cursor: pointer;
+                border-radius: 16px;
+
+                .product-title {
+                    font-size: 20px;
+                    font-weight: 700;
+                    color: #000;
+                    margin: 0 0 20px 0;
+                    letter-spacing: -0.5px;
+                }
+
+                .image-wrap {
+                    width: 100%;
+                    height: 180px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    img {
+                        max-width: 90%;
+                        max-height: 100%;
+                        object-fit: contain;
+                        -webkit-box-reflect: below 0px linear-gradient(to bottom, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.1) 100%);
+                        transition: transform 0.3s ease;
+                    }
+                }
+
+                .btn-buy-hover {
+                    position: absolute;
+                    bottom: 15px;
+                    left: 50%;
+                    transform: translateX(-50%) translateY(20px);
+                    opacity: 0;
+                    background-color: #000;
+                    color: #fff;
+                    padding: 8px 30px;
+                    border-radius: 30px;
+                    font-weight: 700;
+                    font-size: 14px;
+                    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                }
+
+                &:hover {
+                    transform: translateY(-8px);
+                    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+
+                    .image-wrap img {
+                        transform: scale(1.08);
+                    }
+
+                    .btn-buy-hover {
+                        opacity: 1;
+                        transform: translateX(-50%) translateY(0);
+                    }
+                }
+            }
+        } /* <--- ĐÂY LÀ DẤU NGOẶC BÁC BỊ THIẾU ĐỂ ĐÓNG KHỐI 3 NÀY */
+
+
+       /* =========================================
+         4. KHỐI AI TVs (CHỮ NẰM ĐÈ LÊN NỀN VIDEO)
+         ========================================= */
+        .ss-tv-section {
+            background-color: #fff;
+            padding-bottom: 60px;
+
+            .ss-tv-wrapper {
+                width: calc(100% - 60px);
+                max-width: 1400px;
+                margin: 0 auto;
+
+                /* Hộp chứa toàn bộ: Video, Chữ, Nút */
+                .video-as-bg-container {
+                    position: relative; /* MỎ NEO CHO CHỮ VÀ NÚT */
+                    width: 100%;
+                    border-radius: 24px;
+                    overflow: hidden; /* Bo góc mượt mà cho cả khối */
+                    background-color: #f4f4f4;
+
+                    /* VIDEO: Tự động co giãn theo tỷ lệ thật, không bao giờ bị cắt gọt */
+                    .bg-video-full {
+                        width: 100%;
+                        height: auto;
+                        display: block; /* Xóa khoảng hở vô duyên dưới đáy */
+                    }
+
+                    /* CỤM CHỮ ĐỀ LÊN NỀN VIDEO */
+                    .text-overlay {
+                        position: absolute;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        left: 6%; /* Cách mép trái một khoảng vừa đẹp */
+                        z-index: 10;
+                        text-align: left;
+
+                        .tv-title {
+                            font-size: 50px;
+                            font-weight: 800;
+                            color: #000;
+                            margin: 0 0 15px 0;
+                            letter-spacing: -1px;
+                        }
+                        .tv-subtitle {
+                            font-size: 20px;
+                            font-weight: 500;
+                            color: #000;
+                            margin: 0 0 40px 0;
+                        }
+                        .tv-actions {
+                            display: flex;
+                            align-items: center;
+                            gap: 20px;
+
+                            .btn-link {
+                                font-size: 15px;
+                                font-weight: 700;
+                                color: #000;
+                                text-decoration: underline;
+                                text-underline-offset: 6px;
+                                text-decoration-thickness: 1.5px;
+                                transition: opacity 0.2s;
+                                &:hover { opacity: 0.6; }
+                            }
+                            .btn-outline {
+                                display: inline-block;
+                                background-color: transparent;
+                                color: #000;
+                                border: 1px solid #000;
+                                padding: 10px 25px;
+                                border-radius: 30px;
+                                font-size: 14px;
+                                font-weight: 700;
+                                transition: all 0.2s;
+                                &:hover { background-color: #000; color: #fff; }
+                            }
+                        }
+                    }
+
+                    /* NÚT PAUSE ĐÈ LÊN NỀN VIDEO */
+                    .btn-video-control {
+                        position: absolute;
+                        bottom: 30px;
+                        left: 6%; /* Căn thẳng hàng dọc với cụm chữ phía trên */
+                        width: 36px;
+                        height: 36px;
+                        border-radius: 50%;
+                        background-color: rgba(255, 255, 255, 0.4); /* Nền hơi mờ để lộ video bên dưới */
+                        border: 1.5px solid #000;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        z-index: 20;
+
+                        svg {
+                            width: 14px;
+                            height: 14px;
+                            fill: #000;
+                        }
+
+                        &:hover {
+                            background-color: rgba(255, 255, 255, 0.9);
+                            transform: scale(1.05);
+                        }
+                    }
+                }
+            }
+        }
+
+        /* =========================================
+         5. KHỐI 6: ĐƯỢC YÊU THÍCH NHẤT (NỀN ẢNH)
+         ========================================= */
+        .ss-favorite-section {
+            background-color: #fff;
+            padding-bottom: 60px;
+
+            .favorite-wrapper {
+                position: relative; /* Làm mỏ neo để giữ chữ và ảnh */
+                width: calc(100% - 60px);
+                max-width: 1400px;
+                margin: 0 auto;
+                border-radius: 24px;
+                overflow: hidden; /* Cắt bớt phần ảnh thừa để hiện viền bo tròn */
+                display: flex;
+                align-items: center;
+                min-height: 700px; /* Chiều cao tối thiểu cho khung ảnh */
+
+                /* ẢNH NỀN: Ép giãn vừa khít toàn bộ hộp */
+                .bg-favorite-img {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover; /* Bao trọn không góc chết */
+                    z-index: 1;
+                }
+
+                /* NỘI DUNG CHỮ TRẮNG NẰM TRÊN */
+                .favorite-content {
+                    position: relative;
+                    z-index: 10;
+                    width: 42%;
+                    max-width: 520px;
+                    padding-left: 8%; /* Cách lề trái 1 khoảng cho thoáng */
+                    text-align: left;
+                    color: #fff; /* Ép toàn bộ chữ thành màu trắng */
+
+                    .fav-title {
+                        font-size: clamp(36px, 3.1vw, 46px);
+                        font-weight: 800;
+                        line-height: 1.08;
+                        margin: 0 0 18px 0;
+                        letter-spacing: 0;
+                        text-shadow: 0 2px 4px rgba(0,0,0,0.3); /* Đổ bóng nhẹ cho chữ nét hơn */
+
+                        span {
+                            display: block;
+                        }
+                    }
+
+                    .fav-subtitle {
+                        max-width: 460px;
+                        font-size: clamp(15px, 1.15vw, 17px);
+                        font-weight: 500;
+                        line-height: 1.55;
+                        margin: 0 0 30px 0;
+                        text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+                    }
+
+                    /* NÚT XEM THÊM: VIỀN TRẮNG, NỀN TRONG SUỐT */
+                    .btn-outline-white {
+                        display: inline-block;
+                        background-color: transparent;
+                        color: #fff;
+                        border: 1.5px solid #fff;
+                        padding: 10px 30px;
+                        border-radius: 30px;
+                        font-size: 14px;
+                        font-weight: 700;
+                        transition: all 0.2s;
+                        
+                        /* Hover vào thì nút sáng lên, chữ đen lại */
+                        &:hover {
+                            background-color: #fff;
+                            color: #000;
+                        }
+                    }
+                }
+            }
+        }
+
+
+        /* =========================================
+         7. KHỐI 8: ĐỀ XUẤT CHO BẠN (CAROUSEL)
+         ========================================= */
+        .ss-recommend-section {
+            background-color: #fff;
+            padding-bottom: 60px;
+            color: #000;
+
+            .container-narrow {
+                width: calc(100% - 60px);
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+
+            .recommend-heading {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                margin-bottom: 30px;
+                flex-wrap: wrap;
+            }
+
+            .section-title {
+                font-size: 36px;
+                font-weight: 800;
+                text-align: left;
+                margin: 0;
+                letter-spacing: -0.5px;
+            }
+
+            .ai-recommend-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                border: 1px solid rgba(18, 89, 195, 0.18);
+                border-radius: 999px;
+                background: linear-gradient(135deg, #f4f8ff 0%, #fff7e8 100%);
+                color: #16437a;
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: 0.2px;
+                padding: 9px 13px;
+                box-shadow: 0 10px 24px rgba(18, 89, 195, 0.08);
+
+                &::before {
+                    content: '';
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background: #8b95a7;
+                    box-shadow: 0 0 0 4px rgba(139, 149, 167, 0.12);
+                }
+
+                &.active {
+                    background: linear-gradient(135deg, #0d4a8e 0%, #19b8ff 52%, #e2ba68 100%);
+                    color: #fff;
+                    border-color: rgba(25, 184, 255, 0.45);
+
+                    &::before {
+                        background: #21c78a;
+                        box-shadow: 0 0 0 4px rgba(33, 199, 138, 0.2);
+                    }
+                }
+            }
+
+            /* Khung chứa các thẻ: ẩn thanh cuộn ngang */
+            .recommend-carousel {
+                display: flex;
+                
+                overflow-x: auto;
+                scroll-behavior: smooth;
+                padding-bottom: 20px; 
+                
+                /* Ẩn thanh cuộn tàng hình luôn cho đẹp */
+                &::-webkit-scrollbar { display: none; }
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+
+                .rec-card {
+                    flex: 0 0 320px; /* Thẻ rộng 320px, không bị bóp méo */
+                    display: flex;
+                    flex-direction: column;
+                    cursor: pointer;
+                    margin-right: 80px;
+
+                    .rec-image {
+                        width: 100%;
+                        height: 320px; /* Khung ảnh vuông vuông */
+                        background-color: #f4f4f4; /* Nền xám nhạt */
+                        border-radius: 16px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 30px;
+                        transition: transform 0.3s ease;
+
+                        img {
+                            max-width: 100%;
+                            max-height: 100%;
+                            object-fit: contain;
+                        }
+                    }
+
+                    .rec-info {
+                        padding-top: 20px;
+                        text-align: left;
+
+                        .rec-name {
+                            font-size: 16px;
+                            font-weight: 700;
+                            margin: 0 0 15px 0;
+                            line-height: 1.4;
+                            /* Giới hạn 2 dòng chữ */
+                            display: -webkit-box;
+                            -webkit-line-clamp: 2;
+                            -webkit-box-orient: vertical;
+                                line-clamp: 2;
+                            overflow: hidden;
+                        }
+
+                        .rec-price-box {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 6px;
+
+                            .rec-price {
+                                font-size: 16px;
+                                font-weight: 700;
+                            }
+
+                            .rec-discount {
+                                font-size: 13px;
+                                color: #1259c3; /* Chữ xanh dương chuẩn Samsung */
+                                font-weight: 600;
+                            }
+                        }
+                    }
+
+                    &:hover .rec-image {
+                        transform: translateY(-5px); /* Trượt nhẹ lên khi hover */
+                    }
+                }
+            }
+
+            /* Thanh điều hướng (gạch ngang + mũi tên) */
+            .recommend-controls {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-top: 10px;
+
+                .rec-progress {
+                    flex: 1;
+                    max-width: 300px;
+                    height: 2px;
+                    background-color: #e5e5e5;
+                    position: relative;
+
+                    .rec-progress-bar {
+                        position: absolute;
+                        left: 0;
+                        top: 0;
+                        height: 100%;
+                        width: 40%; /* Gạch đen ảo */
+                        background-color: #000;
+                    }
+                }
+
+                .rec-arrows {
+                    display: flex;
+                    gap: 15px;
+
+                    button {
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 50%;
+                        border: 1px solid #ccc;
+                        background-color: transparent;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        color: #000;
+                        transition: all 0.2s;
+
+                        &:hover {
+                            border-color: #000;
+                            background-color: #f4f4f4;
+                        }
+                    }
+                }
+            }
+        }
+
+} /* <--- ĐÂY LÀ DẤU NGOẶC CUỐI CÙNG DUY NHẤT ĐỂ ĐÓNG .samsung-homepage-transparent */
+
+/* =========================================
+   LAYOUT HEADER & MEGA MENU HOÀN CHỈNH
+========================================= */
+
+/* 1. MỎ NEO CHO MEGA MENU TRÀN VIỀN */
+.main-header {
+    position: relative; /* Bắt buộc để menu con biết đường bung ra 100vw */
+}
+
+/* KHUNG CHỨA CÁC THÀNH PHẦN TRONG HEADER */
+.main-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Đẩy Logo - Nav - Icon ra 3 góc */
+}
+
+/* =========================================
+   2. THANH ĐIỀU HƯỚNG CHÍNH (MAIN NAV)
+========================================= */
+.main-nav {
+    display: flex; /* Xếp toàn bộ chữ Cửa Hàng, Di động, TV... lên 1 hàng ngang */
+    align-items: center;
+    gap: 24px; /* Khoảng cách đều nhau giữa các mục */
+    
+    /* Định dạng chung cho các chữ (Di động, TV & AV...) */
+    a {
+        color: #000;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        transition: color 0.2s;
+        
+        &:hover {
+            color: #1259c3; /* Rê chuột vào chữ bình thường cũng ra màu xanh */
+        }
+    }
+}
+
+/* =========================================
+   3. NÚT "CỬA HÀNG" KÈM MEGA MENU XỔ XUỐNG
+========================================= */
+.nav-item.has-mega-menu {
+    position: static; /* Khử position để menu con vượt ngục, bung 100vw */
+    padding: 20px 0; /* Tạo vùng đệm để chuột kéo xuống không bị mất menu */
+    display: inline-flex; /* 📍 Giữ Cửa Hàng nằm ngoan ngoãn trên cùng 1 hàng 📍 */
+    align-items: center;
+    
+    .nav-link {
+        font-weight: 700;
+        color: inherit;
+        text-decoration: none;
+        position: relative;
+        padding-bottom: 5px; /* Chừa chỗ cho vạch gạch chân */
+        transition: color 0.3s ease; 
+
+        /* Vạch gạch chân tàng hình (width: 0) nằm sẵn dưới chữ */
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0; 
+            left: 0;
+            width: 0%; 
+            height: 2px;
+            background-color: #1259c3; /* Xanh chuẩn Samsung */
+            transition: width 0.3s ease; /* Hiệu ứng trượt ra mượt mà */
+        }
+    }
+
+    /* 📍 PHÉP THUẬT XẢY RA KHI HOVER VÀO KHU VỰC CỬA HÀNG 📍 */
+    &:hover {
+        /* 1. Chữ Cửa Hàng hóa xanh */
+        .nav-link {
+            color: #1259c3;
+        }
+
+        /* 2. Gạch chân xanh trượt ra đủ 100% chữ */
+        .nav-link::after {
+            width: 100%; 
+        }
+
+        /* 3. Gọi Mega Menu hiện hình */
+        .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    }
+
+    /* =========================================
+       4. BẢNG MEGA MENU XỔ XUỐNG
+    ========================================= */
+    .mega-menu {
+        position: absolute;
+        top: 100%; /* Đính chặt vào mép dưới của .main-header */
+        left: 0;
+        width: 100vw; /* Rộng toạc ra 100% màn hình */
+        background-color: #fff;
+        border-top: 1px solid #e5e5e5;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05); /* Đổ bóng nhẹ cho nổi bật */
+        
+        /* Hiệu ứng trượt từ dưới lên (Mặc định ẩn) */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: all 0.3s ease;
+        z-index: 999; /* Luôn nổi lên trên cùng */
+
+        /* Khung chứa nội dung bên trong mega menu */
+        .mega-menu-inner {
+            max-width: 1400px; /* Căn giữa bằng đúng kích thước các khối ở trang chủ */
+            margin: 0 auto;
+            padding: 40px 30px;
+            display: flex;
+            gap: 50px;
+        }
+
+        /* ----- CỘT TRÁI: LƯỚI 14 SẢN PHẨM ----- */
+        .mega-products {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+            gap: 22px;
+            row-gap: 30px;
+
+            .mega-product-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                cursor: pointer;
+                position: relative;
+
+                .badge-new {
+                    position: absolute;
+                    top: -20px;
+                    color: #1259c3; 
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+
+                img {
+                    width: 70px;
+                    height: 70px;
+                    object-fit: contain;
+                    margin-bottom: 12px;
+                    transition: transform 0.2s; /* Chuẩn bị cho hiệu ứng hover ảnh */
+                }
+
+                span {
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: #000;
+                    line-height: 1.3;
+                }
+
+                /* Hover vào từng sản phẩm thì ảnh phóng to nhẹ */
+                &:hover img {
+                    transform: scale(1.1); 
+                }
+            }
+        }
+
+        /* ----- CỘT PHẢI: DANH SÁCH LINK (KHÁM PHÁ) ----- */
+        .mega-links {
+            width: 280px;
+            border-left: 1px solid #e5e5e5; /* Vạch kẻ xám ngăn cách 2 cột */
+            padding-left: 40px;
+
+            .mega-title {
+                font-size: 12px;
+                color: #757575;
+                font-weight: 700;
+                margin-bottom: 20px;
+                text-transform: uppercase;
+            }
+
+            ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+
+                li {
+                    margin-bottom: 15px;
+
+                    a {
+                        font-size: 14px;
+                        color: #000;
+                        text-decoration: none;
+                        font-weight: 500;
+                        transition: all 0.2s;
+
+                        /* Hover vào link phụ thì có gạch chân đậm */
+                        &:hover {
+                            text-decoration: underline;
+                            text-underline-offset: 4px;
+                            font-weight: 700;
+                            color: #1259c3;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+@import 'featureTab';
+@import 'product-detail';
+
+@import 'category-page';
+@import 'phone-products-page';
+@import 'brand-phone-detail-page';
+@import 'phone-compare-page';
+@import './_account-page.scss';
+@import './_admin-dashboard.scss';
+@import './_ai-chatbot.scss';
+@import 'footer';
+
+@keyframes tstoreHeaderAurora {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes tstoreHeaderSheen {
+    0% {
+        transform: translateX(-120%) skewX(-18deg);
+        opacity: 0;
+    }
+
+    22% {
+        opacity: 0.65;
+    }
+
+    100% {
+        transform: translateX(160%) skewX(-18deg);
+        opacity: 0;
+    }
+}
+
+@keyframes tstoreHeaderDotPulse {
+    0%,
+    100% {
+        transform: scale(0.8);
+        opacity: 0.55;
+    }
+
+    50% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.samsung-transparent-header {
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(246, 251, 255, 0.9) 42%, rgba(255, 249, 239, 0.88) 100%),
+        linear-gradient(115deg, rgba(25, 184, 255, 0.12), rgba(33, 199, 138, 0.08), rgba(226, 186, 104, 0.14), rgba(255, 92, 138, 0.08));
+    background-size: 100% 100%, 240% 240%;
+    animation: tstoreHeaderAurora 12s ease-in-out infinite;
+    border-bottom: 1px solid rgba(122, 145, 178, 0.24);
+    box-shadow:
+        0 14px 38px rgba(15, 31, 59, 0.08),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px) saturate(1.22);
+    isolation: isolate;
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: linear-gradient(90deg, #0d4a8e, #19b8ff, #21c78a, #e2ba68, #ff5c8a, #0d4a8e);
+        background-size: 220% 100%;
+        animation: tstoreHeaderAurora 7s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 36%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+        filter: blur(12px);
+        animation: tstoreHeaderSheen 6.2s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .utility-bar,
+    .main-header {
+        position: relative;
+        z-index: 2;
+    }
+
+    &.is-home:not(.scrolled) {
+        background:
+            linear-gradient(135deg, rgba(5, 14, 30, 0.4), rgba(8, 44, 86, 0.3), rgba(226, 186, 104, 0.2)) !important;
+        backdrop-filter: blur(14px) saturate(1.22);
+        box-shadow: none;
+
+        .header-actions .search-bar {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.35);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        .header-actions .action-icons .icon {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+    }
+
+    .utility-bar {
+        padding: 9px 0;
+
+        .utility-link {
+            position: relative;
+            color: #13233b;
+            font-weight: 800;
+            letter-spacing: -0.1px;
+            opacity: 0.86;
+
+            &::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -4px;
+                height: 2px;
+                border-radius: 999px;
+                background: linear-gradient(90deg, #0d4a8e, #19b8ff, #e2ba68);
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.22s ease;
+            }
+
+            &:hover {
+                color: #0d4a8e;
+                opacity: 1;
+
+                &::after {
+                    transform: scaleX(1);
+                }
+            }
+        }
+    }
+
+    .main-header {
+        .main-header-inner {
+            height: 62px;
+        }
+
+        .main-logo {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: transparent;
+            background: linear-gradient(135deg, #07101f 0%, #0d4a8e 38%, #19b8ff 64%, #e2ba68 100%);
+            background-size: 180% 180%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: tstoreHeaderAurora 8s ease-in-out infinite;
+            text-shadow: 0 10px 24px rgba(13, 74, 142, 0.14);
+
+            &::after {
+                content: '';
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #19b8ff;
+                box-shadow:
+                    11px -5px 0 rgba(226, 186, 104, 0.85),
+                    21px 2px 0 rgba(255, 92, 138, 0.58);
+                animation: tstoreHeaderDotPulse 2.3s ease-in-out infinite;
+            }
+        }
+
+        .main-nav {
+            gap: 12px;
+
+            > a,
+            .nav-item.has-mega-menu > .nav-link {
+                position: relative;
+                border-radius: 999px;
+                padding: 9px 12px;
+                color: #111827;
+                transition: color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    border-radius: inherit;
+                    background: linear-gradient(135deg, rgba(13, 74, 142, 0.1), rgba(25, 184, 255, 0.12), rgba(226, 186, 104, 0.12));
+                    opacity: 0;
+                    transition: opacity 0.24s ease;
+                    z-index: -1;
+                }
+
+                &::after {
+                    bottom: 2px;
+                    left: 13px;
+                    right: 13px;
+                    width: auto;
+                    height: 2px;
+                    border-radius: 999px;
+                    background: linear-gradient(90deg, #0d4a8e, #19b8ff, #e2ba68);
+                    transform: scaleX(0);
+                    transform-origin: left;
+                    transition: transform 0.24s ease;
+                }
+
+                &:hover {
+                    color: #0d4a8e;
+                    background: rgba(255, 255, 255, 0.72);
+                    box-shadow: 0 10px 24px rgba(13, 74, 142, 0.12), 0 0 0 1px rgba(25, 184, 255, 0.16);
+                    transform: translateY(-1px);
+
+                    &::before {
+                        opacity: 1;
+                    }
+
+                    &::after {
+                        transform: scaleX(1);
+                    }
+                }
+            }
+
+            .nav-item.has-mega-menu {
+                padding: 14px 0;
+
+                &:hover .nav-link::after {
+                    width: auto;
+                    transform: scaleX(1);
+                }
+            }
+        }
+
+        .header-actions {
+            gap: 14px;
+
+            .search-bar {
+                min-width: 202px;
+                background:
+                    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(248, 251, 255, 0.82));
+                border: 1px solid rgba(121, 145, 178, 0.32);
+                border-radius: 999px;
+                box-shadow:
+                    0 10px 24px rgba(13, 74, 142, 0.08),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                overflow: hidden;
+                transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
+
+                &:focus-within {
+                    border-color: rgba(25, 184, 255, 0.58);
+                    box-shadow:
+                        0 14px 30px rgba(13, 74, 142, 0.14),
+                        0 0 0 4px rgba(25, 184, 255, 0.12);
+                    transform: translateY(-1px);
+                }
+
+                input {
+                    width: 190px;
+                    background: transparent;
+                    border: none;
+                    padding: 9px 16px 9px 40px;
+
+                    &:focus {
+                        width: 250px;
+                        background: transparent;
+                        border-color: transparent;
+                    }
+                }
+
+                .search-submit-btn {
+                    left: 14px;
+                    color: #13233b;
+                }
+            }
+
+            .action-icons {
+                gap: 10px;
+
+                .icon {
+                    width: 38px;
+                    height: 38px;
+                    justify-content: center;
+                    border-radius: 50%;
+                    border: 1px solid rgba(121, 145, 178, 0.28);
+                    background: rgba(255, 255, 255, 0.7);
+                    color: #101928;
+                    box-shadow: 0 10px 22px rgba(15, 31, 59, 0.08);
+                    transition: color 0.24s ease, background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
+
+                    &:hover {
+                        opacity: 1;
+                        color: #0d4a8e;
+                        background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(238, 248, 255, 0.92));
+                        border-color: rgba(25, 184, 255, 0.46);
+                        box-shadow: 0 14px 28px rgba(13, 74, 142, 0.14), 0 0 18px rgba(25, 184, 255, 0.12);
+                        transform: translateY(-2px);
+                    }
+                }
+            }
+        }
+    }
+}
+
+.nav-item.has-mega-menu {
+    .mega-menu {
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 251, 255, 0.94) 72%, rgba(255, 249, 240, 0.96) 100%);
+        border-top: 1px solid rgba(121, 145, 178, 0.24);
+        box-shadow: 0 28px 70px rgba(15, 31, 59, 0.16);
+        backdrop-filter: blur(18px) saturate(1.18);
+
+        .mega-product-item {
+            border-radius: 18px;
+            padding: 14px 10px;
+            transition: background 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
+
+            &:hover {
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(238, 248, 255, 0.86), rgba(255, 247, 232, 0.8));
+                box-shadow: 0 16px 32px rgba(13, 74, 142, 0.12);
+                transform: translateY(-3px);
+            }
+
+            img {
+                filter: drop-shadow(0 10px 14px rgba(12, 26, 52, 0.12));
+            }
+        }
+
+        .mega-links {
+            border-left-color: rgba(121, 145, 178, 0.24);
+
+            .mega-title {
+                color: #0d4a8e;
+            }
+        }
+    }
+}
+
+@import './_responsive.scss';

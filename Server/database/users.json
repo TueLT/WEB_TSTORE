@@ -1,0 +1,38 @@
+[
+  {
+    "id": "u_demo_001",
+    "fullName": "Demo Samsung User",
+    "phone": "0988888888",
+    "email": "demo@samsung.vn",
+    "passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+    "createdAt": "2026-04-21T19:54:09.663Z",
+    "role": "user"
+  },
+  {
+    "id": "u_1776801525498",
+    "fullName": "Tuệ Lương Trí",
+    "phone": "0988706917",
+    "email": "fanbox2004@gmail.com",
+    "passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+    "createdAt": "2026-04-21T19:58:45.499Z",
+    "role": "user"
+  },
+  {
+    "id": "u_admin_001",
+    "fullName": "Quản trị viên",
+    "phone": "0900000000",
+    "email": "admin@samsung.vn",
+    "passwordHash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    "role": "admin",
+    "createdAt": "2026-04-22T01:53:34.235Z"
+  },
+  {
+    "id": "u_admin_002",
+    "fullName": "Admin TSTORE 2",
+    "phone": "0900000002",
+    "email": "admin2@tstore.vn",
+    "passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+    "role": "admin",
+    "createdAt": "2026-05-23T00:00:00.000Z"
+  }
+]

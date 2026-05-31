@@ -1,0 +1,369 @@
+{
+  "z-fold7": {
+    "id": "z-fold7",
+    "slug": "galaxy-z-fold7",
+    "productLine": "Galaxy Z",
+    "name": "Galaxy Z Fold7",
+    "series": "Galaxy Z",
+    "category": "Dien thoai gap",
+    "sku": "SM-F966BZKDXXV",
+    "releaseDate": "2026-07-26",
+    "status": "Dang ban",
+    "hero": {
+      "badge": "Moi ra mat",
+      "title": "Galaxy Z Fold7",
+      "subtitle": "Sieu mong, man hinh lon, camera Ultra 200MP"
+    },
+    "pricing": {
+      "currency": "VND",
+      "basePrice": 46990000,
+      "tradeInFrom": 46990000,
+      "rewardRate": "5% Samsung Rewards",
+      "installmentFrom": "3.916.000 VND/thang"
+    },
+    "purchaseOptions": {
+      "freeShipping": true,
+      "storePickup": true,
+      "deliveryEstimate": "Giao hang tu 26.07",
+      "ctaLabel": "Mua ngay"
+    },
+    "headlineFeatures": [
+      "Sieu mong",
+      "Camera Ultra 200MP",
+      "Galaxy AI"
+    ],
+    "storageOptions": [
+      {
+        "id": "256gb",
+        "label": "256 GB | 12 GB RAM",
+        "price": 46990000,
+        "isDefault": true
+      },
+      {
+        "id": "512gb",
+        "label": "512 GB | 12 GB RAM",
+        "price": 50990000,
+        "isDefault": false
+      },
+      {
+        "id": "1tb",
+        "label": "1 TB | 16 GB RAM",
+        "price": 58990000,
+        "isDefault": false
+      }
+    ],
+    "colorOptions": [
+      {
+        "id": "navy",
+        "name": "Xanh Navy",
+        "hex": "#27364b",
+        "isDefault": true,
+        "images": [
+          "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f946bzbbxxv/gallery/vn-galaxy-z-fold5-f946-sm-f946bzbbxxv-thumb-537409247",
+          "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f946bzbbxxv/gallery/vn-galaxy-z-fold5-f946-sm-f946bzbbxxv-537409244"
+        ]
+      },
+      {
+        "id": "black",
+        "name": "Den Phantom",
+        "hex": "#242424",
+        "isDefault": false,
+        "images": [
+          "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f946bzkbxxv/gallery/vn-galaxy-z-fold5-f946-sm-f946bzkbxxv-thumb-537409268"
+        ]
+      },
+      {
+        "id": "white",
+        "name": "Trang Cream",
+        "hex": "#f5f0e8",
+        "isDefault": false,
+        "images": [
+          "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f946bzeaxxv/gallery/vn-galaxy-z-fold5-f946-sm-f946bzeaxxv-thumb-537425095"
+        ]
+      }
+    ],
+    "carePlans": [
+      {
+        "id": "premium",
+        "title": "Goi Roi vo vao nuoc",
+        "priceText": "379.000 VND/thang hoac 9.290.000 VND",
+        "isDefault": false,
+        "benefits": [
+          "Bao ve thiet bi voi cac rui ro roi vo va vao nuoc",
+          "Thay moi thiet bi khi hu hai tren 85%",
+          "Dich vu va linh kien chinh hang",
+          "Ho tro sua chua toan cau tai 55 quoc gia"
+        ]
+      },
+      {
+        "id": "extended",
+        "title": "Goi Gia han bao hanh",
+        "priceText": "Tu 2.990.000 VND",
+        "isDefault": false,
+        "benefits": [
+          "Gia han bao hanh chinh hang voi cac loi ky thuat"
+        ]
+      },
+      {
+        "id": "none",
+        "title": "Khong, cam on",
+        "priceText": "0 VND",
+        "isDefault": true,
+        "benefits": []
+      }
+    ],
+    "onlineBenefits": [
+      {
+        "id": "trade-in",
+        "title": "Thu cu doi moi toi uu chi phi",
+        "description": "Ap dung dong thoi thu cu doi moi nhieu thiet bi tu thuong hieu khac nhau"
+      },
+      {
+        "id": "care-plus",
+        "title": "Samsung Care+",
+        "description": "Bao ve toan dien thiet bi"
+      },
+      {
+        "id": "store-pickup",
+        "title": "Mua truc tuyen, nhan tai cua hang",
+        "description": "Nhan don hang tai cua hang trai nghiem va trung tam bao hanh Samsung gan ban"
+      },
+      {
+        "id": "exchange",
+        "title": "Doi hang 15 ngay",
+        "description": "Ap dung doi hang trong 15 ngay neu co loi nha san xuat"
+      },
+      {
+        "id": "rewards",
+        "title": "Samsung Rewards",
+        "description": "Dang nhap de tich luy diem Samsung Rewards"
+      }
+    ],
+    "offers": [
+      {
+        "id": "rewards-double",
+        "tag": "Samsung Rewards",
+        "title": "Uu dai x2 gia tri doi diem toi da 1 trieu",
+        "description": "Danh cho thanh vien Samsung Rewards",
+        "linkText": "Tim hieu them"
+      },
+      {
+        "id": "payment-discount",
+        "tag": "Uu dai thanh toan",
+        "title": "Thanh toan truoc giam den 1 trieu",
+        "description": "Ap dung qua the quoc te, ATM, ma QR va vi dien tu",
+        "linkText": "Tim hieu them"
+      },
+      {
+        "id": "google-ai-pro",
+        "tag": "Uu dai Google AI Pro",
+        "title": "Nhan 6 thang Google AI Pro (tri gia 3 trieu)",
+        "description": "Bao gom 2 TB luu tru dam may voi dong Galaxy Z Fold7",
+        "linkText": "Tim hieu them"
+      },
+      {
+        "id": "student-deal",
+        "tag": "Uu dai doc quyen",
+        "title": "Danh rieng cho hoc sinh sinh vien len den 40%",
+        "description": "Uu dai khi xac minh danh tinh hoc sinh sinh vien",
+        "linkText": "Tim hieu them"
+      }
+    ],
+    "unboxing": {
+      "inTheBox": [
+        "Dien thoai thong minh",
+        "Cap truyen du lieu",
+        "Que lay sim"
+      ],
+      "disclaimer": "Galaxy Z Fold7 khong bao gom cu sac"
+    },
+    "media": {
+      "heroImage": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f956bzkbxxv/gallery/vn-galaxy-z-fold7-sm-f956bzkbxxv-thumb",
+      "actualSizeImage": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f946bzbbxxv/gallery/vn-galaxy-z-fold5-f946-sm-f946bzbbxxv-537409244",
+      "featureVideo": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-fold7-features-highlights-design.webm"
+    },
+    "support": {
+      "chatWithExpertUrl": "/chat",
+      "carePlusUrl": "/support/samsung-care-plus",
+      "tradeInUrl": "/trade-in"
+    },
+    "metadata": {
+      "template": "galaxy-z-fold7-product-page",
+      "schemaVersion": 1,
+      "source": "Galaxy Z Fold7 product page",
+      "updatedAt": "2026-04-15T00:00:00.000Z"
+    }
+  },
+  "z-flip6": {
+    "id": "z-flip6",
+    "slug": "galaxy-z-flip6",
+    "productLine": "Galaxy Z",
+    "name": "Galaxy Z Flip6",
+    "series": "Galaxy Z",
+    "category": "Dien thoai gap",
+    "sku": "SM-F731BLZAXXV",
+    "releaseDate": "2026-07-10",
+    "status": "Sap het",
+    "hero": {
+      "badge": "Moi ra mat",
+      "title": "Galaxy Z Flip6",
+      "subtitle": "Thiet ke gap nho gon, FlexCam, Galaxy AI"
+    },
+    "pricing": {
+      "currency": "VND",
+      "basePrice": 25990000,
+      "tradeInFrom": 23990000,
+      "rewardRate": "5% Samsung Rewards",
+      "installmentFrom": "2.166.000 VND/thang"
+    },
+    "purchaseOptions": {
+      "freeShipping": true,
+      "storePickup": true,
+      "deliveryEstimate": "Giao hang tu 20.07",
+      "ctaLabel": "Mua ngay"
+    },
+    "headlineFeatures": [
+      "Thiet ke gap nho gon",
+      "FlexCam",
+      "Galaxy AI"
+    ],
+    "storageOptions": [
+      {
+        "id": "256gb",
+        "label": "256 GB | 12 GB RAM",
+        "price": 25990000,
+        "isDefault": true
+      },
+      {
+        "id": "512gb",
+        "label": "512 GB | 12 GB RAM",
+        "price": 27990000,
+        "isDefault": false
+      }
+    ],
+    "colorOptions": [
+      {
+        "id": "blue",
+        "name": "Xanh Mint",
+        "hex": "#a8d8c0",
+        "isDefault": true,
+        "images": [
+          "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f731blzaxxv/gallery/vn-galaxy-z-flip5-f731-sm-f731blzaxxv-537433604"
+        ]
+      },
+      {
+        "id": "yellow",
+        "name": "Vang Lemon",
+        "hex": "#f5e56b",
+        "isDefault": false,
+        "images": [
+          "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f731byeaxxv/gallery/vn-galaxy-z-flip5-f731-sm-f731byeaxxv-thumb-537433614"
+        ]
+      }
+    ],
+    "carePlans": [
+      {
+        "id": "premium",
+        "title": "Goi Roi vo vao nuoc",
+        "priceText": "299.000 VND/thang hoac 6.990.000 VND",
+        "isDefault": false,
+        "benefits": [
+          "Bao ve thiet bi voi cac rui ro roi vo va vao nuoc",
+          "Thay moi thiet bi khi hu hai nang",
+          "Dich vu va linh kien chinh hang",
+          "Ho tro sua chua toan cau"
+        ]
+      },
+      {
+        "id": "extended",
+        "title": "Goi Gia han bao hanh",
+        "priceText": "Tu 1.990.000 VND",
+        "isDefault": false,
+        "benefits": [
+          "Gia han bao hanh chinh hang voi cac loi ky thuat"
+        ]
+      },
+      {
+        "id": "none",
+        "title": "Khong, cam on",
+        "priceText": "0 VND",
+        "isDefault": true,
+        "benefits": []
+      }
+    ],
+    "onlineBenefits": [
+      {
+        "id": "trade-in",
+        "title": "Thu cu doi moi toi uu chi phi",
+        "description": "Ho tro thu cu doi moi tren nhieu thuong hieu"
+      },
+      {
+        "id": "care-plus",
+        "title": "Samsung Care+",
+        "description": "Bao ve toan dien thiet bi"
+      },
+      {
+        "id": "store-pickup",
+        "title": "Mua truc tuyen, nhan tai cua hang",
+        "description": "Nhan may tai cua hang trai nghiem Samsung"
+      },
+      {
+        "id": "exchange",
+        "title": "Doi hang 15 ngay",
+        "description": "Doi hang neu phat sinh loi nha san xuat"
+      },
+      {
+        "id": "rewards",
+        "title": "Samsung Rewards",
+        "description": "Dang nhap de tich luy diem Samsung Rewards"
+      }
+    ],
+    "offers": [
+      {
+        "id": "rewards-double",
+        "tag": "Samsung Rewards",
+        "title": "Uu dai x2 gia tri doi diem toi da 1 trieu",
+        "description": "Danh cho thanh vien Samsung Rewards",
+        "linkText": "Tim hieu them"
+      },
+      {
+        "id": "payment-discount",
+        "tag": "Uu dai thanh toan",
+        "title": "Thanh toan truoc giam den 800.000 VND",
+        "description": "Ap dung qua the quoc te, ATM, ma QR va vi dien tu",
+        "linkText": "Tim hieu them"
+      },
+      {
+        "id": "student-deal",
+        "tag": "Uu dai doc quyen",
+        "title": "Danh rieng cho hoc sinh sinh vien len den 40%",
+        "description": "Uu dai khi xac minh danh tinh hoc sinh sinh vien",
+        "linkText": "Tim hieu them"
+      }
+    ],
+    "unboxing": {
+      "inTheBox": [
+        "Dien thoai thong minh",
+        "Cap USB-C",
+        "Que lay sim"
+      ],
+      "disclaimer": "Galaxy Z Flip6 khong bao gom cu sac"
+    },
+    "media": {
+      "heroImage": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f731blzaxxv/gallery/vn-galaxy-z-flip5-f731-sm-f731blzaxxv-537433604",
+      "actualSizeImage": "https://images.samsung.com/is/image/samsung/p6pim/vn/sm-f731byeaxxv/gallery/vn-galaxy-z-flip5-f731-sm-f731byeaxxv-thumb-537433614",
+      "featureVideo": "https://images.samsung.com/is/content/samsung/assets/global/p6_b2c/feature/video/galaxy-z-flip6-features-highlight.webm"
+    },
+    "support": {
+      "chatWithExpertUrl": "/chat",
+      "carePlusUrl": "/support/samsung-care-plus",
+      "tradeInUrl": "/trade-in"
+    },
+    "metadata": {
+      "template": "galaxy-z-fold7-product-page",
+      "schemaVersion": 1,
+      "source": "Galaxy Z Flip6 product page",
+      "updatedAt": "2026-04-15T00:00:00.000Z"
+    }
+  }
+}
